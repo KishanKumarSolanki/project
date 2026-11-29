@@ -45,7 +45,7 @@ function Footer() {
       {/* Subtle warm ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-[#b88a3e]/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(184,138,62,0.14)_0%,transparent_70%)]"
       />
 
       <div className="relative mx-auto max-w-7xl">

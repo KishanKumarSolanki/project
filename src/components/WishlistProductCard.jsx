@@ -1,17 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Heart } from 'lucide-react'
-import { motion } from 'framer-motion'
 import { formatPrice } from '../utils/formatPrice'
 import ImageWithFallback from './ImageWithFallback'
 
 function WishlistProductCard({ product, toggleWishlist, isWishlisted = true }) {
   return (
-    <motion.article
+    <article
       className="relative min-w-0 overflow-hidden rounded-2xl border border-[#ddd4bf] bg-[#fffdf7] shadow-[0_6px_18px_rgba(44,30,25,0.05)]"
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.3 }}
     >
       <div className="relative">
         <Link to={`/product/${product.id}`} aria-label={`View ${product.name}`} className="group block">
@@ -19,6 +14,7 @@ function WishlistProductCard({ product, toggleWishlist, isWishlisted = true }) {
             <ImageWithFallback
               src={product.images[0]}
               alt={product.name}
+              maxWidth={700}
               className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
             <span className="absolute left-2.5 top-2.5 rounded-full bg-[#2c1e19] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-white">
@@ -55,7 +51,7 @@ function WishlistProductCard({ product, toggleWishlist, isWishlisted = true }) {
           </div>
         </div>
       </Link>
-    </motion.article>
+    </article>
   )
 }
 

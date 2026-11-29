@@ -62,6 +62,8 @@ function StorySection() {
               <img
                 src="/images/DSC_0437.webp"
                 alt="Handwoven work sarees collection"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -83,6 +85,8 @@ function StorySection() {
               <img
                 src="/images/DSC_0448.webp"
                 alt="Floral handloom saree drape"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
             </div>
@@ -94,6 +98,8 @@ function StorySection() {
               <img
                 src="/images/DSC_0453.webp"
                 alt="Ivory rose handwoven silk linen saree"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
             </div>
@@ -102,6 +108,8 @@ function StorySection() {
               <img
                 src="/images/DSC_0639.webp"
                 alt="Aqua mint artisan handloom saree"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
             </div>
@@ -110,6 +118,8 @@ function StorySection() {
               <img
                 src="/images/Screenshot_20261005_171115_Gallery.webp"
                 alt="Traditional handloom weave detail"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
               />
             </div>

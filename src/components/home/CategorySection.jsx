@@ -4,30 +4,71 @@ import { Link } from 'react-router-dom'
 import ImageWithFallback from '../ImageWithFallback'
 
 function CategorySection({ categories }) {
+  const sectionRef = useRef(null)
   const scrollRef = useRef(null)
   const scrollPosRef = useRef(0)
+  const halfWidthRef = useRef(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
 
   const visibleCategories = categories.slice(0, 10)
   const shouldLoop = visibleCategories.length > 1
   const displayCategories = shouldLoop ? [...visibleCategories, ...visibleCategories] : visibleCategories
 
   useEffect(() => {
+    const section = sectionRef.current
     const container = scrollRef.current
-    if (!container || !shouldLoop) return undefined
+    if (!section || !container || !shouldLoop) return undefined
+
+    const updateHalfWidth = () => {
+      halfWidthRef.current = container.scrollWidth / 2
+    }
+    updateHalfWidth()
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(updateHalfWidth)
+      : null
+    resizeObserver?.observe(container)
+
+    const intersectionObserver = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(
+          ([entry]) => setIsVisible(entry.isIntersecting),
+          { threshold: 0.05 },
+        )
+      : null
+    intersectionObserver?.observe(section)
+
+    return () => {
+      resizeObserver?.disconnect()
+      intersectionObserver?.disconnect()
+    }
+  }, [shouldLoop, visibleCategories.length])
+
+  useEffect(() => {
+    const container = scrollRef.current
+    if (!container || !shouldLoop || isPaused || !isVisible) return undefined
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) return undefined
 
     let frameId
     let lastTime = performance.now()
     const pixelsPerSecond = 42
 
     const step = (now) => {
+      if (document.hidden) {
+        lastTime = now
+        frameId = window.requestAnimationFrame(step)
+        return
+      }
+
       const delta = Math.min(now - lastTime, 50)
       lastTime = now
 
-      if (!isPaused) {
-        const halfWidth = container.scrollWidth / 2
+      const halfWidth = halfWidthRef.current
+      if (halfWidth > 0) {
         scrollPosRef.current += (pixelsPerSecond * delta) / 1000
-        if (halfWidth > 0 && scrollPosRef.current >= halfWidth) {
+        if (scrollPosRef.current >= halfWidth) {
           scrollPosRef.current -= halfWidth
         }
         container.scrollLeft = scrollPosRef.current
@@ -38,7 +79,7 @@ function CategorySection({ categories }) {
 
     frameId = window.requestAnimationFrame(step)
     return () => window.cancelAnimationFrame(frameId)
-  }, [isPaused, shouldLoop, visibleCategories.length])
+  }, [isPaused, isVisible, shouldLoop])
 
   const handleManualScroll = () => {
     if (isPaused && scrollRef.current) {
@@ -47,7 +88,7 @@ function CategorySection({ categories }) {
   }
 
   return (
-    <section className="py-9 sm:py-16" id="collections">
+    <section ref={sectionRef} className="py-9 sm:py-16" id="collections">
       <div className="mx-auto max-w-7xl px-4 sm:px-7">
         <div className="mb-6 flex items-end justify-between gap-3 sm:mb-8 sm:gap-4">
           <div className="min-w-0 text-left">

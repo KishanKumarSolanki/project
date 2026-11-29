@@ -99,6 +99,7 @@ function RelatedProductCard({ product, toggleWishlist, isWishlisted, addToCart }
         <ImageWithFallback
           src={product.images?.[0]}
           alt={product.name}
+          maxWidth={600}
           className="h-full w-full object-cover transition duration-300 hover:scale-105"
         />
         {/* NEW badge */}
@@ -295,6 +296,8 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
                   <ImageWithFallback
                     src={selectedImage}
                     alt={product.name}
+                    maxWidth={1400}
+                    loading="eager"
                     className="h-full w-full object-cover transition duration-500"
                   />
 
@@ -353,6 +356,7 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
                       <ImageWithFallback
                         src={image}
                         alt=""
+                        maxWidth={300}
                         className="h-full w-full object-cover"
                       />
                     </button>
@@ -374,6 +378,7 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
                     <ImageWithFallback
                       src={product.images[0]}
                       alt=""
+                      maxWidth={300}
                       className="h-full w-full object-cover opacity-75 transition duration-300 group-hover:scale-105"
                     />
                     <span className="absolute inset-0 flex items-center justify-center bg-black/30">

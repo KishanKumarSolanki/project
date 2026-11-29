@@ -1,21 +1,16 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { Heart, ShoppingBag, Star } from 'lucide-react'
 import { formatPrice } from '../utils/formatPrice'
 import ImageWithFallback from './ImageWithFallback'
 
 function ProductCard({ product, addToCart, toggleWishlist, isWishlisted, className = '' }) {
   return (
-    <motion.article
+    <article
       className={`w-[82vw] max-w-[390px] shrink-0 snap-start overflow-hidden rounded-[26px] border border-[#ddd4bf] bg-[#fffdf7] shadow-[0_8px_24px_rgba(44,30,25,0.05)] sm:w-[340px] ${className}`}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.35 }}
     >
       <div className="relative aspect-[0.84] overflow-hidden bg-[#ede7db]">
         <Link to={`/product/${product.id}`} aria-label={`View ${product.name}`}>
-          <ImageWithFallback src={product.images[0]} alt={product.name} className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]" />
+          <ImageWithFallback src={product.images[0]} alt={product.name} maxWidth={800} className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]" />
         </Link>
         <span className="absolute left-3 top-3 rounded-full bg-[#2c1e19] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-white">{product.badge || 'Handwoven'}</span>
         {product.discount > 0 && <span className="absolute right-3 top-3 rounded-full bg-[#009e78] px-3 py-1.5 text-xs font-bold text-white">-{product.discount}%</span>}
@@ -56,7 +51,7 @@ function ProductCard({ product, addToCart, toggleWishlist, isWishlisted, classNa
           <ShoppingBag size={18} /> Add to bag
         </button>
       </div>
-    </motion.article>
+    </article>
   )
 }
 

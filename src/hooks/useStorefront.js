@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import {
   collection,
@@ -288,12 +288,21 @@ export function useStorefront() {
         : [...current, productId],
     )
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart])
+  const subtotal = useMemo(
+    () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [cart],
+  )
   const shipping = subtotal > SHIPPING_THRESHOLD ? 0 : cart.length ? SHIPPING_FEE : 0
   const discount = subtotal * DISCOUNT_RATE
-  const storefrontProducts = catalog.filter((product) => product.showOnStorefront)
-  const storefrontCategories = categories.filter((category) => category.showOnStorefront)
+  const storefrontProducts = useMemo(
+    () => catalog.filter((product) => product.showOnStorefront),
+    [catalog],
+  )
+  const storefrontCategories = useMemo(
+    () => categories.filter((category) => category.showOnStorefront),
+    [categories],
+  )
 
   return {
     cart,

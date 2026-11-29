@@ -3,15 +3,15 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppFrame, ScrollToTop } from './components/common/UIPrimitives'
 import { CheckoutLoginGate, LoginPromptModal } from './components/auth/LoginPromptModal'
 import { useStorefront } from './hooks/useStorefront'
-import AccountPage from './pages/AccountPage'
-import CartPage from './pages/CartPage'
-import CheckoutPage from './pages/CheckoutPage'
 import HomePage from './pages/HomePage'
-import NotFoundPage from './pages/NotFoundPage'
-import ProductPage from './pages/ProductPage'
-import ShopPage from './pages/ShopPage'
-import WishlistPage from './pages/WishlistPage'
 
+const AccountPage = lazy(() => import('./pages/AccountPage'))
+const CartPage = lazy(() => import('./pages/CartPage'))
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const ProductPage = lazy(() => import('./pages/ProductPage'))
+const ShopPage = lazy(() => import('./pages/ShopPage'))
+const WishlistPage = lazy(() => import('./pages/WishlistPage'))
 const AdminPage = lazy(() => import('./components/admin/AdminPage'))
 
 function App() {
@@ -53,7 +53,14 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <AppFrame cartCount={cartCount} wishlistCount={wishlist.length}>
-        <Routes>
+        <Suspense
+          fallback={
+            <div className="flex min-h-[60vh] items-center justify-center bg-[#f8f5e9] text-sm text-[#71645b]">
+              Loading…
+            </div>
+          }
+        >
+          <Routes>
           <Route
             path="/"
             element={
@@ -158,7 +165,8 @@ function App() {
             }
           />
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+          </Routes>
+        </Suspense>
 
         <LoginPromptModal isOpen={showLoginPrompt} onClose={closeLoginPrompt} />
       </AppFrame>

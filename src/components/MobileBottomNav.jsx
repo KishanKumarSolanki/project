@@ -11,7 +11,7 @@ function MobileBottomNav({ cartCount, wishlistCount }) {
   ]
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-[#e2d9c5] bg-[#fffdf6]/95 px-1 pt-2 pb-[max(env(safe-area-inset-bottom),8px)] shadow-[0_-8px_24px_rgba(44,30,25,0.06)] backdrop-blur md:hidden" aria-label="Mobile navigation">
+    <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-[#e2d9c5] bg-[#fffdf6]/98 px-1 pt-2 pb-[max(env(safe-area-inset-bottom),8px)] shadow-[0_-8px_24px_rgba(44,30,25,0.06)] md:hidden" aria-label="Mobile navigation">
       {links.map(({ to, label, Icon, badge, end }) => (
         <NavLink
           key={label}

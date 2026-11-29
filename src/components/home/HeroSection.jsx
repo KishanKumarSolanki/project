@@ -48,8 +48,13 @@ function HeroSection() {
 
   useEffect(() => {
     if (isPaused) return undefined
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) return undefined
+
     const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % totalSlides)
+      if (!document.hidden) {
+        setActiveIndex((current) => (current + 1) % totalSlides)
+      }
     }, AUTO_SCROLL_INTERVAL)
     return () => window.clearInterval(timer)
   }, [isPaused, totalSlides])
@@ -87,7 +92,7 @@ function HeroSection() {
         className="flex transition-transform duration-700 ease-out"
         style={{ transform: `translateX(-${activeIndex * 100}%)` }}
       >
-        {HERO_SLIDES.map((slide) => (
+        {HERO_SLIDES.map((slide, index) => (
           <div
             key={slide.id}
             className={`relative h-[560px] w-full shrink-0 bg-gradient-to-br ${slide.backdrop} sm:h-[600px] md:h-[580px] lg:h-[630px]`}
@@ -96,6 +101,9 @@ function HeroSection() {
             <img
               src={slide.image}
               alt={slide.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={index === 0 ? 'high' : 'low'}
               className="h-full w-full object-cover object-top md:hidden"
             />
             <div
@@ -108,7 +116,7 @@ function HeroSection() {
               {/* Subtle warm ambient glow behind image */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-16 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-[#c49a55]/15 blur-3xl"
+                className="pointer-events-none absolute left-16 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(196,154,85,0.20)_0%,transparent_70%)]"
               />
 
               {/* Left: Cleanly framed portrait saree image */}
@@ -117,6 +125,9 @@ function HeroSection() {
                   <img
                     src={slide.image}
                     alt={slide.alt}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={index === 0 ? 'high' : 'low'}
                     className="h-full w-full object-cover object-top transition-transform duration-1000 hover:scale-[1.03]"
                   />
                   <div

@@ -10,8 +10,8 @@ function ImagePlaceholder({ alt, className }) {
   )
 }
 
-function ImageWithFallback({ src, alt, className = '' }) {
-  const candidates = getImageCandidates(src)
+function ImageWithFallback({ src, alt, className = '', maxWidth = 900, loading = 'lazy' }) {
+  const candidates = getImageCandidates(src, maxWidth)
   const [failedState, setFailedState] = useState({ src: '', count: 0 })
   const failedCount = failedState.src === src ? failedState.count : 0
   const activeSrc = candidates[failedCount]
@@ -25,7 +25,8 @@ function ImageWithFallback({ src, alt, className = '' }) {
       src={activeSrc}
       alt={alt}
       className={className}
-      loading="lazy"
+      loading={loading}
+      decoding="async"
       onError={() => setFailedState({ src, count: failedCount + 1 })}
     />
   )
