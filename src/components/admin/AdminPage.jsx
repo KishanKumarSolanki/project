@@ -45,7 +45,7 @@ import ImageWithFallback from '../ImageWithFallback'
 import WhatsAppDashboard from './WhatsAppDashboard'
 import { auth } from '../../firebase'
 import { formatPrice } from '../../utils/formatPrice'
-import { isAllowedImageUrl } from '../../utils/imageUrl'
+import { isAllowedImageUrl, normalizeImageUrl, splitImageUrlInput } from '../../utils/imageUrl'
 import { isValidInstagramUrl } from '../../utils/instagram'
 
 const EMPTY_PRODUCT = {
@@ -442,7 +442,7 @@ function AdminPage({
   const handleAddImageUrls = () => {
     setError('')
     setNotice('')
-    const urls = imageUrlInput.split(/\r?\n/).map((url) => url.trim()).filter(Boolean)
+    const urls = splitImageUrlInput(imageUrlInput)
 
     if (!urls.length) {
       const msg = 'Paste at least one image URL.'
@@ -460,12 +460,13 @@ function AdminPage({
       return
     }
 
+    const normalizedUrls = urls.map(normalizeImageUrl)
     setForm((current) => ({
       ...current,
-      images: [...new Set([...current.images, ...urls])],
+      images: [...new Set([...current.images, ...normalizedUrls])],
     }))
     setImageUrlInput('')
-    const msg = `${urls.length} image ${urls.length === 1 ? 'URL added' : 'URLs added'}.`
+    const msg = `${normalizedUrls.length} image ${normalizedUrls.length === 1 ? 'URL added' : 'URLs added'}.`
     setNotice(msg)
     toast.success(msg)
   }
@@ -507,7 +508,7 @@ function AdminPage({
       instagramUrl: form.instagramUrl?.trim() || '',
       colors: colors.length ? colors : [form.color || 'Classic'],
       color: form.color || colors[0] || 'Classic',
-      images: form.images,
+      images: form.images.map(normalizeImageUrl),
     }
 
     const notifySuccess = (message) => {
@@ -657,13 +658,17 @@ function AdminPage({
       return
     }
     setIsSaving(true)
+    const normalizedCategory = {
+      ...categoryForm,
+      image: normalizeImageUrl(categoryForm.image),
+    }
     try {
       if (editingCategoryId) {
-        await onUpdateCategory(editingCategoryId, categoryForm)
+        await onUpdateCategory(editingCategoryId, normalizedCategory)
         setNotice('Category updated.')
         toast.success('Category updated.')
       } else {
-        await onAddCategory(categoryForm)
+        await onAddCategory(normalizedCategory)
         setNotice('Category added and saved to Firebase.')
         toast.success('Category added and saved to Firebase.')
       }

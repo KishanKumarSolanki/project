@@ -2,6 +2,7 @@ import { GoogleAuthProvider } from 'firebase/auth'
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { db } from '../firebase'
 import { AUTH_ERROR_MESSAGES } from '../constants/store'
+import { normalizeImageUrl } from '../utils/imageUrl'
 
 export const googleProvider = new GoogleAuthProvider()
 
@@ -37,8 +38,8 @@ export const normalizeFirestoreProduct = (snapshot) => {
         ? value.split(',').map((item) => item.trim()).filter(Boolean)
         : []
   const colors = normalizeList(data.colors)
-  const images = normalizeList(data.images)
-  const singleImage = data.image || ''
+  const images = normalizeList(data.images).map(normalizeImageUrl)
+  const singleImage = normalizeImageUrl(data.image || '')
 
   return {
     ...data,
@@ -74,7 +75,7 @@ export const normalizeFirestoreCategory = (snapshot) => {
     ...data,
     id: snapshot.id,
     name: data.name || data.title || snapshot.id,
-    image: data.image || data.imageUrl || '',
+    image: normalizeImageUrl(data.image || data.imageUrl || ''),
     accent: data.accent || data.description || '',
     showOnStorefront:
       typeof data.showOnStorefront === 'boolean'

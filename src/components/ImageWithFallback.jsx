@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import brandLogo from '../assets/dori-taaga-logo.png'
+import { getImageCandidates } from '../utils/imageUrl'
 
 function ImagePlaceholder({ alt, className }) {
   return (
@@ -10,13 +11,24 @@ function ImagePlaceholder({ alt, className }) {
 }
 
 function ImageWithFallback({ src, alt, className = '' }) {
-  const [failed, setFailed] = useState(false)
+  const candidates = getImageCandidates(src)
+  const [failedState, setFailedState] = useState({ src: '', count: 0 })
+  const failedCount = failedState.src === src ? failedState.count : 0
+  const activeSrc = candidates[failedCount]
 
-  if (!src || failed) {
+  if (!activeSrc) {
     return <ImagePlaceholder alt={alt} className={className} />
   }
 
-  return <img src={src} alt={alt} className={className} loading="lazy" onError={() => setFailed(true)} />
+  return (
+    <img
+      src={activeSrc}
+      alt={alt}
+      className={className}
+      loading="lazy"
+      onError={() => setFailedState({ src, count: failedCount + 1 })}
+    />
+  )
 }
 
 export default ImageWithFallback
