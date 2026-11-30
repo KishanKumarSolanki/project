@@ -126,7 +126,7 @@ function AccountPage() {
     'Wishlist saved for future picks',
     'Order history and delivery tracking',
     'Saved addresses and secure checkout',
-    'Easy returns and support requests',
+    'Dedicated customer support requests',
   ]
 
   return (

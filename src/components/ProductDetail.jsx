@@ -8,7 +8,6 @@ import {
   Minus,
   Play,
   Plus,
-  RotateCcw,
   Scissors,
   ShieldCheck,
   Sparkles,
@@ -44,8 +43,8 @@ const TABS = [
 
 const ASSURANCE_ITEMS = [
   { label: 'Authentic handloom', Icon: ShieldCheck },
-  { label: 'Free delivery ₹1,999+', Icon: Truck },
-  { label: '7-day easy returns', Icon: RotateCcw },
+  { label: 'Free Pan-India shipping', Icon: Truck },
+  { label: 'Secure online payment', Icon: CheckCircle2 },
 ]
 
 const ui = {

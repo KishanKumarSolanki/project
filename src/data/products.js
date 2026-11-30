@@ -379,7 +379,6 @@ export const features = [
   { title: 'Authentic Quality', icon: 'ShieldCheck' },
   { title: 'Secure Payments', icon: 'WalletCards' },
   { title: 'Fast & Reliable Delivery', icon: 'Truck' },
-  { title: 'Easy Returns & Exchanges', icon: 'RotateCcw' },
   { title: 'Premium Packaging', icon: 'Gift' },
   { title: 'Dedicated Customer Support', icon: 'Headphones' },
 ]

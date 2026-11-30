@@ -14,7 +14,6 @@ const SHOP_LINKS = [
 
 const HELP_LINKS = [
   { label: 'Track my order', to: '/account' },
-  { label: 'Cancellations & returns', to: '/account' },
   { label: 'Shipping policy', to: '/shop' },
   { label: 'Our story', to: '/#story' },
   { label: 'Contact us', to: '/account' },

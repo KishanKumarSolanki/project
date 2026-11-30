@@ -12,10 +12,18 @@ function StorySection() {
             Our heritage
           </span>
 
-          <h2 className="text-[42px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#2c1e19] sm:text-6xl">
+          <h2
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            className="text-[44px] font-semibold leading-[1.05] tracking-[-0.02em] text-[#2c1e19] sm:text-6xl"
+          >
             Handcrafted
             <br />
-            <span className="font-serif font-medium text-[#85642e]">with Love</span>
+            <span
+              style={{ fontFamily: "'Great Vibes', cursive" }}
+              className="mt-1 inline-block text-[52px] font-normal tracking-normal text-[#85642e] sm:text-[72px]"
+            >
+              with Love
+            </span>
           </h2>
 
           <span className="mx-auto mt-6 block h-0.5 w-14 bg-[#b88a3e] lg:mx-0" />

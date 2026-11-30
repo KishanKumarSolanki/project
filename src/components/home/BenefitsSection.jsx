@@ -9,13 +9,13 @@ const steps = [
   },
   {
     title: 'Pay securely',
-    description: 'UPI, cards or net banking through Razorpay. Cancel for a full refund until it ships.',
+    description: 'UPI, cards or net banking through Razorpay with instant order confirmation.',
     Icon: ShieldCheck,
     tag: 'Step two',
   },
   {
     title: 'Delivered with tracking',
-    description: 'Track your parcel live. Not right? Return it within 7 days.',
+    description: 'Track your parcel live from our loom studio straight to your doorstep.',
     Icon: Box,
     tag: 'Step three',
   },
