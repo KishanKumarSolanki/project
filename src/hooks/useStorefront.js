@@ -29,6 +29,8 @@ export function useStorefront() {
   const [wishlist, setWishlist] = useState(() => readStorage(WISHLIST_STORAGE_KEY, []))
   const [catalog, setCatalog] = useState([])
   const [categories, setCategories] = useState([])
+  const [productsLoaded, setProductsLoaded] = useState(false)
+  const [categoriesLoaded, setCategoriesLoaded] = useState(false)
   const [catalogError, setCatalogError] = useState('')
   const [firebaseUser, setFirebaseUser] = useState(auth.currentUser)
   const [authReady, setAuthReady] = useState(false)
@@ -62,9 +64,11 @@ export function useStorefront() {
       collection(db, 'products'),
       (snapshot) => {
         setCatalog(snapshot.docs.map(normalizeFirestoreProduct))
+        setProductsLoaded(true)
         setCatalogError('')
       },
       (error) => {
+        setProductsLoaded(true)
         setCatalogError(`Products could not be loaded from Firebase: ${error.message}`)
       },
     )
@@ -77,10 +81,16 @@ export function useStorefront() {
             (first, second) =>
               (second.createdAt?.toMillis?.() || 0) - (first.createdAt?.toMillis?.() || 0),
           )
-        if (active) setCategories(cloudCategories)
+        if (active) {
+          setCategories(cloudCategories)
+          setCategoriesLoaded(true)
+        }
       },
       (error) => {
-        if (active) setCatalogError(`Categories could not be loaded from Firebase: ${error.message}`)
+        if (active) {
+          setCategoriesLoaded(true)
+          setCatalogError(`Categories could not be loaded from Firebase: ${error.message}`)
+        }
       },
     )
 
@@ -310,6 +320,7 @@ export function useStorefront() {
     wishlist,
     catalog,
     categories,
+    catalogLoading: !productsLoaded || !categoriesLoaded,
     catalogError,
     storefrontProducts,
     storefrontCategories,

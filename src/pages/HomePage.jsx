@@ -6,29 +6,52 @@ import NewArrivalsSection from '../components/home/NewArrivalsSection'
 import StorySection from '../components/home/StorySection'
 import TestimonialsSection from '../components/home/TestimonialsSection'
 
-function HomePage({ addToCart, toggleWishlist, wishlist, products, categories }) {
+function SectionSkeleton({ heightClass }) {
+  return (
+    <section aria-hidden="true" className={`px-4 py-10 sm:px-7 sm:py-16 ${heightClass}`}>
+      <div className="mx-auto max-w-7xl">
+        <div className="h-8 w-48 animate-pulse rounded-lg bg-[#ece4d2]" />
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {[0, 1, 2, 3].map((idx) => (
+            <div key={idx} className="aspect-[3/4] animate-pulse rounded-2xl bg-[#efe8d8]" />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function HomePage({ addToCart, toggleWishlist, wishlist, products, categories, catalogLoading }) {
   const bestSellers = products.slice(0, 4)
   const featuredProducts = products.slice(4, 8)
 
   return (
     <>
       <HeroSection />
-      {categories.length > 0 && <CategorySection categories={categories} />}
-      {bestSellers.length > 0 && (
+      {categories.length > 0 ? (
+        <CategorySection categories={categories} />
+      ) : (
+        catalogLoading && <SectionSkeleton heightClass="min-h-[380px] sm:min-h-[460px]" />
+      )}
+      {bestSellers.length > 0 ? (
         <BestSellersSection
           bestSellers={bestSellers}
           addToCart={addToCart}
           toggleWishlist={toggleWishlist}
           wishlist={wishlist}
         />
+      ) : (
+        catalogLoading && <SectionSkeleton heightClass="min-h-[540px] sm:min-h-[600px]" />
       )}
-      {featuredProducts.length > 0 && (
+      {featuredProducts.length > 0 ? (
         <NewArrivalsSection
           featuredProducts={featuredProducts}
           addToCart={addToCart}
           toggleWishlist={toggleWishlist}
           wishlist={wishlist}
         />
+      ) : (
+        catalogLoading && <SectionSkeleton heightClass="min-h-[540px] sm:min-h-[600px]" />
       )}
       <BenefitsSection />
       <StorySection />

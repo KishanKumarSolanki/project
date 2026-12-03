@@ -12,11 +12,7 @@ export const DELIVERY_OPTIONS = [
 ]
 
 export const PAYMENT_OPTIONS = [
-  { value: 'Cash on Delivery', description: 'Pay in cash when your order arrives' },
-  { value: 'UPI' },
-  { value: 'Credit/Debit Cards' },
-  { value: 'Net Banking' },
-  { value: 'Wallets' },
+  { value: 'Pay Online (Razorpay)', description: 'UPI, Credit/Debit Cards, Net Banking & Wallets' },
 ]
 
 export const AUTH_ERROR_MESSAGES = {

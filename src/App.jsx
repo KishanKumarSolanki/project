@@ -24,6 +24,7 @@ function App() {
     catalogError,
     storefrontProducts,
     storefrontCategories,
+    catalogLoading,
     firebaseUser,
     authReady,
     adminRole,
@@ -70,6 +71,7 @@ function App() {
                 wishlist={wishlist}
                 products={storefrontProducts}
                 categories={storefrontCategories}
+                catalogLoading={catalogLoading}
               />
             }
           />

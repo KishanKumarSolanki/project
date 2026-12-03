@@ -8,7 +8,6 @@ import { EmptyState, Field, OptionCard, StepHeader } from '../components/common/
 import {
   DELIVERY_OPTIONS,
   ORDERS_STORAGE_KEY,
-  PAYMENT_OPTIONS,
   ui,
 } from '../constants/store'
 import {
@@ -17,6 +16,7 @@ import {
   writeStorage,
 } from '../services/firestore'
 import { formatPrice } from '../utils/formatPrice'
+import { startRazorpayPayment } from '../utils/razorpay'
 
 const INITIAL_CHECKOUT_FORM = {
   fullName: '',
@@ -28,7 +28,7 @@ const INITIAL_CHECKOUT_FORM = {
   country: 'India',
   pincode: '',
   deliveryMethod: 'Standard Delivery',
-  paymentMethod: 'Cash on Delivery',
+  paymentMethod: 'Pay Online (Razorpay)',
 }
 
 function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
@@ -42,7 +42,6 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
 
   const discountAmount = Math.round(discount)
   const grandTotal = Math.max(subtotal - discountAmount + shipping, 0)
-  const isCod = formData.paymentMethod === 'Cash on Delivery'
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -104,7 +103,7 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
     },
     deliveryMethod: formData.deliveryMethod,
     paymentMethod: formData.paymentMethod,
-    paymentStatus: isCod ? 'Pay on delivery' : 'Pending payment',
+    paymentStatus: 'Pending payment',
     totals: { subtotal, discount: discountAmount, shipping, grandTotal },
     status: 'Placed',
     createdAt: new Date().toISOString(),
@@ -126,9 +125,47 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
     setIsPlacing(true)
     try {
       const currentUser = auth.currentUser
-      if (currentUser) await saveCheckoutAddress(currentUser, formData)
+      if (currentUser) {
+        try {
+          await saveCheckoutAddress(currentUser, formData)
+        } catch {
+          // Non-blocking: continue order placement even if profile address save fails.
+        }
+      }
 
       const order = buildOrder()
+
+      const paymentResult = await startRazorpayPayment({
+        amount: grandTotal,
+        receipt: order.id,
+        customer: order.customer,
+        paymentMethod: formData.paymentMethod,
+        description: `Order ${order.id} · ${cart.length} ${cart.length === 1 ? 'item' : 'items'}`,
+      })
+      order.paymentStatus = 'Paid'
+      order.paymentDetails = {
+        gateway: 'Razorpay',
+        razorpayOrderId: paymentResult.razorpayOrderId,
+        razorpayPaymentId: paymentResult.razorpayPaymentId,
+      }
+
+      try {
+        const fulfillRes = await fetch('/api/order-fulfill', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order }),
+        })
+        const fulfillData = await fulfillRes.json().catch(() => ({}))
+        if (fulfillData?.shiprocket?.ok) {
+          order.shiprocket = {
+            orderId: fulfillData.shiprocket.orderId,
+            shipmentId: fulfillData.shiprocket.shipmentId,
+          }
+        }
+      } catch {
+        // Non-blocking: order is already paid; Firestore record still saves.
+      }
+
       try {
         const existing = JSON.parse(window.localStorage.getItem(ORDERS_STORAGE_KEY) || '[]')
         writeStorage(ORDERS_STORAGE_KEY, [order, ...existing])
@@ -143,7 +180,7 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
       setSubmitError(
         error?.code === 'permission-denied'
           ? 'We could not place your order because of a permissions issue. Please contact support.'
-          : 'Something went wrong while placing your order. Please try again.',
+          : error?.message || 'Something went wrong while placing your order. Please try again.',
       )
     } finally {
       setIsPlacing(false)
@@ -167,22 +204,24 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
               <span>Payment</span>
               <strong className="text-[#2c1e19]">{placedOrder.paymentMethod}</strong>
             </div>
+            {placedOrder.paymentDetails?.razorpayPaymentId && (
+              <div className="flex justify-between py-1.5 text-[#71645b]">
+                <span>Payment ID</span>
+                <strong className="text-[#247b5c]">{placedOrder.paymentDetails.razorpayPaymentId}</strong>
+              </div>
+            )}
             <div className="flex justify-between py-1.5 text-[#71645b]">
               <span>Delivery</span>
               <strong className="text-[#2c1e19]">{placedOrder.deliveryMethod}</strong>
             </div>
             <div className="mt-2 flex justify-between border-t border-[#e2d9c5] pt-3 text-base">
-              <span className="font-semibold text-[#2c1e19]">
-                {placedOrder.paymentMethod === 'Cash on Delivery' ? 'Pay on delivery' : 'Amount'}
-              </span>
+              <span className="font-semibold text-[#2c1e19]">Amount paid</span>
               <strong className="text-[#2c1e19]">{formatPrice(placedOrder.totals.grandTotal)}</strong>
             </div>
           </div>
 
           <p className="mt-5 text-sm text-[#71645b]">
-            {placedOrder.paymentMethod === 'Cash on Delivery'
-              ? `Please keep ${formatPrice(placedOrder.totals.grandTotal)} in cash ready. A confirmation will be sent to ${placedOrder.customer.email}.`
-              : `A confirmation will be sent to ${placedOrder.customer.email}.`}
+            A confirmation will be sent to {placedOrder.customer.email}.
           </p>
 
           <Link to="/shop" className={`${ui.btnPrimary} mt-7 w-full`}>
@@ -286,27 +325,6 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
             </div>
           </div>
 
-          <div className={`${ui.card} ${ui.cardPad}`}>
-            <StepHeader step="4" title="Payment method" />
-            <div className="grid gap-3 sm:grid-cols-2">
-              {PAYMENT_OPTIONS.map((option) => (
-                <OptionCard
-                  key={option.value}
-                  name="paymentMethod"
-                  value={option.value}
-                  description={option.description}
-                  checked={formData.paymentMethod === option.value}
-                  onChange={handleChange}
-                />
-              ))}
-            </div>
-            {isCod && (
-              <p className="mt-4 rounded-xl bg-[#fbf6ea] p-3 text-sm text-[#493b32]">
-                Pay {formatPrice(grandTotal)} in cash when your order is delivered. Please keep the exact amount ready.
-              </p>
-            )}
-          </div>
-
           {submitError && (
             <p role="alert" className={ui.alertError}>
               {submitError}
@@ -314,9 +332,7 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
           )}
 
           <button type="submit" disabled={isPlacing} className={`${ui.btnPrimary} w-full py-3.5`}>
-            {isPlacing
-              ? 'Placing order…'
-              : `${isCod ? 'Place COD order' : 'Place order'} · ${formatPrice(grandTotal)}`}
+            {isPlacing ? 'Opening Razorpay…' : `Pay with Razorpay · ${formatPrice(grandTotal)}`}
           </button>
         </form>
 

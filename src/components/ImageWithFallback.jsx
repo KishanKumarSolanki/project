@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import brandLogo from '../assets/dori-taaga-logo.png'
-import { getImageCandidates } from '../utils/imageUrl'
+import brandLogo from '../assets/dori-taaga-logo.webp'
+import { getCloudinarySrcSet, getImageCandidates } from '../utils/imageUrl'
 
 function ImagePlaceholder({ alt, className }) {
   return (
@@ -10,11 +10,19 @@ function ImagePlaceholder({ alt, className }) {
   )
 }
 
-function ImageWithFallback({ src, alt, className = '', maxWidth = 900, loading = 'lazy' }) {
+function ImageWithFallback({
+  src,
+  alt,
+  className = '',
+  maxWidth = 600,
+  sizes = '(max-width: 640px) 84vw, (max-width: 1024px) 45vw, 360px',
+  loading = 'lazy',
+}) {
   const candidates = getImageCandidates(src, maxWidth)
   const [failedState, setFailedState] = useState({ src: '', count: 0 })
   const failedCount = failedState.src === src ? failedState.count : 0
   const activeSrc = candidates[failedCount]
+  const srcSet = activeSrc ? getCloudinarySrcSet(src) : ''
 
   if (!activeSrc) {
     return <ImagePlaceholder alt={alt} className={className} />
@@ -23,6 +31,8 @@ function ImageWithFallback({ src, alt, className = '', maxWidth = 900, loading =
   return (
     <img
       src={activeSrc}
+      srcSet={srcSet || undefined}
+      sizes={srcSet ? sizes : undefined}
       alt={alt}
       className={className}
       loading={loading}

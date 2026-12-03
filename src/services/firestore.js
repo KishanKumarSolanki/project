@@ -177,6 +177,7 @@ export const saveOrderToFirestore = async (firebaseUser, order) => {
   await setDoc(doc(db, 'orders', order.id), {
     ...order,
     uid: firebaseUser.uid,
+    userId: firebaseUser.uid,
     createdAt: serverTimestamp(),
   })
 }

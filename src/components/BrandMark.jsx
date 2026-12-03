@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import brandLogo from '../assets/dori-taaga-logo.png'
+import brandLogo from '../assets/dori-taaga-logo.webp'
 
 function BrandMark({ alignStart = false, light = false, hideTextOnMobile = false }) {
   return (
@@ -9,6 +9,8 @@ function BrandMark({ alignStart = false, light = false, hideTextOnMobile = false
       aria-label="Dori Taaga home"
     >
       <img
+        width="82"
+        height="82"
         className={`h-[64px] w-auto object-contain sm:h-[82px] ${
           light ? 'rounded-full ring-1 ring-[#d9b676]/40 shadow-md' : ''
         }`}

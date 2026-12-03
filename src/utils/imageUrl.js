@@ -20,12 +20,37 @@ function buildCloudinaryPath(pathname, { replaceHeic = false, maxWidth } = {}) {
   const widthClause = maxWidth && !hasWidthTransform ? `,c_limit,w_${maxWidth}` : ''
 
   if (!hasFormatTransform) {
-    nextPath = nextPath.replace('/image/upload/', `/image/upload/f_auto,q_auto${widthClause}/`)
+    nextPath = nextPath.replace('/image/upload/', `/image/upload/f_auto,q_auto:good${widthClause}/`)
   } else if (widthClause) {
     nextPath = nextPath.replace(/(\/image\/upload\/[^/]+)\//, `$1,c_limit,w_${maxWidth}/`)
+  } else if (maxWidth) {
+    nextPath = nextPath.replace(/(\/image\/upload\/[^/]*\bw_)\d+/, `$1${maxWidth}`)
   }
 
   return nextPath
+}
+
+export function getCloudinarySrcSet(value, widths = [400, 600, 800]) {
+  if (typeof value !== 'string') return ''
+  const trimmed = value.trim()
+  if (!trimmed) return ''
+
+  try {
+    const parsed = new URL(trimmed)
+    if (!parsed.hostname.endsWith('res.cloudinary.com') || !parsed.pathname.includes('/image/upload/')) {
+      return ''
+    }
+    const replaceHeic = /\.(heic|heif)$/i.test(parsed.pathname)
+    return widths
+      .map((width) => {
+        const u = new URL(parsed.toString())
+        u.pathname = buildCloudinaryPath(parsed.pathname, { replaceHeic, maxWidth: width })
+        return `${u.toString()} ${width}w`
+      })
+      .join(', ')
+  } catch {
+    return ''
+  }
 }
 
 /**

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ToastContainer, toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
-import logo from '../../assets/dori-taaga-logo.png'
+import logo from '../../assets/dori-taaga-logo.webp'
 import {
   Activity,
   ArrowUpRight,
