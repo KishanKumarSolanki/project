@@ -53,7 +53,7 @@ const menuCategories = [
 ]
 
 const accountLinks = [
-  { label: 'My orders', to: '/account', Icon: Package },
+  { label: 'My orders', to: '/orders', Icon: Package },
   { label: 'Wishlist', to: '/wishlist', Icon: Heart },
   { label: 'Saved addresses', to: '/account', Icon: MapPin },
   { label: 'My profile', to: '/account', Icon: UserRound },

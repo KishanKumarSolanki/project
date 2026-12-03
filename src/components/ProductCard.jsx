@@ -4,6 +4,8 @@ import { formatPrice } from '../utils/formatPrice'
 import ImageWithFallback from './ImageWithFallback'
 
 function ProductCard({ product, addToCart, toggleWishlist, isWishlisted, className = '' }) {
+  const isOutOfStock = Number(product.stock) < 1
+
   return (
     <article
       className={`w-[82vw] max-w-[390px] shrink-0 snap-start overflow-hidden rounded-[26px] border border-[#ddd4bf] bg-[#fffdf7] shadow-[0_8px_24px_rgba(44,30,25,0.05)] sm:w-[340px] ${className}`}
@@ -36,7 +38,11 @@ function ProductCard({ product, addToCart, toggleWishlist, isWishlisted, classNa
             {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={15} fill={star <= Math.round(product.rating) ? 'currentColor' : 'none'} />)}
             <span className="ml-1 text-sm text-[#71645b]">({product.reviews})</span>
           </div>
-          {product.stock < 3 && <span className="text-xs font-semibold text-[#b4232b]">Only {product.stock} left!</span>}
+          {isOutOfStock ? (
+            <span className="text-xs font-semibold text-[#85642e]">Preorder · 15 days</span>
+          ) : product.stock < 3 ? (
+            <span className="text-xs font-semibold text-[#b4232b]">Only {product.stock} left!</span>
+          ) : null}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
           <strong className="text-xl text-[#2c1e19]">{formatPrice(product.discountedPrice)}</strong>
@@ -48,7 +54,7 @@ function ProductCard({ product, addToCart, toggleWishlist, isWishlisted, classNa
           )}
         </div>
         <button type="button" onClick={() => addToCart(product, 1)} className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2c1e19] px-4 text-sm font-semibold text-[#fffdf7] transition hover:bg-[#49352c]">
-          <ShoppingBag size={18} /> Add to bag
+          <ShoppingBag size={18} /> {isOutOfStock ? 'Preorder (15 days)' : 'Add to bag'}
         </button>
       </div>
     </article>

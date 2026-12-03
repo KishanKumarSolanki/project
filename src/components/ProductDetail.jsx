@@ -429,11 +429,11 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                     inStock
                       ? 'bg-[#eaf7f1] text-[#247b5c]'
-                      : 'bg-[#fdeeed] text-[#a23b36]'
+                      : 'bg-[#fbf3e1] text-[#85642e]'
                   }`}
                 >
                   <CheckCircle2 size={13} aria-hidden="true" />
-                  {inStock ? `${stockLabel} available` : 'Out of stock'}
+                  {inStock ? `${stockLabel} available` : 'Preorder · 15 days'}
                 </span>
               </div>
 
@@ -450,6 +450,13 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
                 )}
                 <span className="text-[#8a7f73]">· Inclusive of all taxes</span>
               </div>
+              {!inStock && (
+                <div className="mt-4 rounded-xl border border-[#e6d5b2] bg-[#fffdf7] p-3.5 text-xs leading-relaxed text-[#493b32] sm:text-sm">
+                  <strong className="font-semibold text-[#85642e]">Preorder Item (15 Days):</strong>{' '}
+                  Currently out of stock. Place your preorder with online payment now — we will craft and dispatch your saree in{' '}
+                  <strong className="font-semibold text-[#2c1e19]">15 days</strong>, and you can track your order after 15 days in your account.
+                </div>
+              )}
             </div>
 
             {/* Color Variants */}
@@ -499,8 +506,10 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
                 <button
                   type="button"
                   aria-label="Increase quantity"
-                  onClick={() => setQuantity((current) => Math.min(product.stock, current + 1))}
-                  disabled={!inStock || quantity >= product.stock}
+                  onClick={() =>
+                    setQuantity((current) => Math.min(inStock ? product.stock : 10, current + 1))
+                  }
+                  disabled={quantity >= (inStock ? product.stock : 10)}
                   className={`flex h-9 w-9 items-center justify-center rounded-lg text-[#493b32] hover:bg-[#eee7d7] disabled:opacity-40 ${ui.focus}`}
                 >
                   <Plus size={16} />
@@ -527,22 +536,20 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
             <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                disabled={!inStock}
                 onClick={() => addToCart(product, quantity, selectedVariant)}
                 className={`${ui.btnPrimary} ${ui.focus} w-full`}
               >
-                Add to cart
+                {inStock ? 'Add to cart' : 'Preorder · Add'}
               </button>
               <button
                 type="button"
-                disabled={!inStock}
                 onClick={() => {
                   addToCart(product, quantity, selectedVariant)
                   navigate('/checkout')
                 }}
                 className={`${ui.btnSecondary} ${ui.focus} w-full`}
               >
-                Buy now
+                {inStock ? 'Buy now' : 'Preorder & Pay'}
               </button>
             </div>
 

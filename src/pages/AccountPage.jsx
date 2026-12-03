@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Check } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { ArrowRight, Check, Package } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -253,18 +253,35 @@ function AccountPage() {
         </div>
 
         <div className="rounded-2xl bg-[#efe7d5] p-6 sm:p-8">
-          <span className={ui.eyebrow}>Customer access</span>
-          <h2 className={`mt-2 ${ui.h2}`}>Everything you need after purchase</h2>
-          <ul className="mt-6 space-y-3">
-            {perks.map((perk) => (
-              <li key={perk} className="flex items-start gap-3 text-sm text-[#493b32]">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2c1e19] text-white">
-                  <Check size={12} strokeWidth={3} />
-                </span>
-                {perk}
-              </li>
-            ))}
-          </ul>
+          {user ? (
+            <div className="space-y-4">
+              <span className={ui.eyebrow}>Order history</span>
+              <h2 className={ui.h2}>My orders & tracking</h2>
+              <p className={ui.body}>
+                View your placed orders, Razorpay payment receipts, and 15-day preorder dispatch tracking in one place.
+              </p>
+              <Link to="/orders" className={`${ui.btnPrimary} mt-2 inline-flex`}>
+                <Package size={17} />
+                View My Orders
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          ) : (
+            <>
+              <span className={ui.eyebrow}>Customer access</span>
+              <h2 className={`mt-2 ${ui.h2}`}>Everything you need after purchase</h2>
+              <ul className="mt-6 space-y-3">
+                {perks.map((perk) => (
+                  <li key={perk} className="flex items-start gap-3 text-sm text-[#493b32]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2c1e19] text-white">
+                      <Check size={12} strokeWidth={3} />
+                    </span>
+                    {perk}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </section>

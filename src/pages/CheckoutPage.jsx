@@ -42,6 +42,7 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
 
   const discountAmount = Math.round(discount)
   const grandTotal = Math.max(subtotal - discountAmount + shipping, 0)
+  const hasPreorderItems = cart.some((item) => item.isPreorder)
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -79,35 +80,48 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
     return nextErrors
   }
 
-  const buildOrder = () => ({
-    id: `ANY-${Date.now().toString(36).toUpperCase()}`,
-    items: cart.map((item) => ({
-      id: item.id,
-      name: item.name,
-      variant: item.variant,
-      image: item.image,
-      price: item.price,
-      quantity: item.quantity,
-    })),
-    customer: {
-      name: formData.fullName.trim(),
-      email: formData.email.trim(),
-      mobile: formData.mobile.replace(/\D/g, ''),
-    },
-    address: {
-      street: formData.address.trim(),
-      city: formData.city.trim(),
-      state: formData.state.trim(),
-      zip: formData.pincode.trim(),
-      country: formData.country.trim() || 'India',
-    },
-    deliveryMethod: formData.deliveryMethod,
-    paymentMethod: formData.paymentMethod,
-    paymentStatus: 'Pending payment',
-    totals: { subtotal, discount: discountAmount, shipping, grandTotal },
-    status: 'Placed',
-    createdAt: new Date().toISOString(),
-  })
+  const buildOrder = () => {
+    const now = Date.now()
+    const dispatchDate = new Date(now + 15 * 24 * 60 * 60 * 1000).toISOString()
+
+    return {
+      id: `ANY-${now.toString(36).toUpperCase()}`,
+      items: cart.map((item) => ({
+        id: item.id,
+        name: item.name,
+        variant: item.variant,
+        image: item.image,
+        price: item.price,
+        quantity: item.quantity,
+        ...(item.isPreorder ? { isPreorder: true } : {}),
+      })),
+      customer: {
+        name: formData.fullName.trim(),
+        email: formData.email.trim(),
+        mobile: formData.mobile.replace(/\D/g, ''),
+      },
+      address: {
+        street: formData.address.trim(),
+        city: formData.city.trim(),
+        state: formData.state.trim(),
+        zip: formData.pincode.trim(),
+        country: formData.country.trim() || 'India',
+      },
+      deliveryMethod: formData.deliveryMethod,
+      paymentMethod: formData.paymentMethod,
+      paymentStatus: 'Pending payment',
+      ...(hasPreorderItems
+        ? {
+            isPreorder: true,
+            preorderDispatchDays: 15,
+            estimatedDispatchDate: dispatchDate,
+          }
+        : {}),
+      totals: { subtotal, discount: discountAmount, shipping, grandTotal },
+      status: 'Placed',
+      createdAt: new Date(now).toISOString(),
+    }
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -134,6 +148,10 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
       }
 
       const order = buildOrder()
+      if (currentUser) {
+        order.userId = currentUser.uid
+        order.uid = currentUser.uid
+      }
 
       const paymentResult = await startRazorpayPayment({
         amount: grandTotal,
@@ -224,10 +242,30 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
             A confirmation will be sent to {placedOrder.customer.email}.
           </p>
 
-          <Link to="/shop" className={`${ui.btnPrimary} mt-7 w-full`}>
-            Continue shopping
-            <ArrowRight size={18} />
-          </Link>
+          {placedOrder.isPreorder && (
+            <div className="mt-4 rounded-xl border border-[#e6d5b2] bg-[#fbf6ea] p-4 text-left text-xs leading-relaxed text-[#493b32] sm:text-sm">
+              <strong className="font-semibold text-[#85642e]">Preorder Dispatch (15 Days):</strong>{' '}
+              Your preorder is confirmed and will be dispatched in{' '}
+              <strong className="text-[#2c1e19]">15 days</strong>
+              {placedOrder.estimatedDispatchDate &&
+                ` (around ${new Date(placedOrder.estimatedDispatchDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })})`}
+              . Order tracking will be available after 15 days in{' '}
+              <Link to="/orders" className="font-semibold text-[#85642e] underline">
+                My Orders
+              </Link>
+              .
+            </div>
+          )}
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link to="/orders" className={`${ui.btnSecondary} flex-1`}>
+              Track order
+            </Link>
+            <Link to="/shop" className={`${ui.btnPrimary} flex-1`}>
+              Continue shopping
+              <ArrowRight size={18} />
+            </Link>
+          </div>
         </div>
       </section>
     )
@@ -339,6 +377,13 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
         <aside className={`${ui.card} ${ui.cardPad} h-fit lg:sticky lg:top-28`}>
           <h2 className={ui.h3}>Order summary</h2>
 
+          {hasPreorderItems && (
+            <div className="mt-3 rounded-xl border border-[#e6d5b2] bg-[#fbf6ea] p-3 text-xs leading-relaxed text-[#493b32]">
+              <strong className="font-semibold text-[#85642e]">Preorder (15 Days):</strong>{' '}
+              Includes out-of-stock item(s) crafted on order. Dispatches in 15 days; tracking activates after 15 days.
+            </div>
+          )}
+
           <ul className="mt-4 space-y-4 border-b border-[#e2d9c5] pb-4">
             {cart.map((item) => (
               <li key={`${item.id}-${item.variant}`} className="flex gap-3">
@@ -349,6 +394,11 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
                     <p className="mt-0.5 text-xs text-[#817970]">
                       {item.variant} · Qty {item.quantity}
                     </p>
+                    {item.isPreorder && (
+                      <span className="mt-1 inline-block rounded-full bg-[#fbf3e1] px-2 py-0.5 text-[10px] font-semibold text-[#85642e]">
+                        Preorder · 15 days
+                      </span>
+                    )}
                   </div>
                   <strong className="shrink-0 text-sm text-[#2c1e19]">
                     {formatPrice(item.price * item.quantity)}

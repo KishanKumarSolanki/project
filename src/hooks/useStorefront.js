@@ -248,7 +248,10 @@ export function useStorefront() {
   }
 
   const addToCart = (product, quantity = 1, variant = product.colors?.[0] ?? 'Classic') => {
-    if (!product || product.stock < 1) return
+    if (!product) return
+
+    const isPreorder = Number(product.stock) < 1
+    const maxAllowed = isPreorder ? 10 : Number(product.stock)
 
     setCart((current) => {
       const existing = current.find((item) => item.id === product.id && item.variant === variant)
@@ -256,7 +259,11 @@ export function useStorefront() {
       if (existing) {
         return current.map((item) =>
           item.id === product.id && item.variant === variant
-            ? { ...item, quantity: Math.min(item.quantity + quantity, product.stock) }
+            ? {
+                ...item,
+                isPreorder,
+                quantity: Math.min(item.quantity + quantity, maxAllowed),
+              }
             : item,
         )
       }
@@ -269,7 +276,8 @@ export function useStorefront() {
           variant,
           image: product.images[0],
           price: product.discountedPrice,
-          quantity: Math.min(quantity, product.stock),
+          quantity: Math.min(quantity, maxAllowed),
+          isPreorder,
         },
       ]
     })

@@ -44,7 +44,7 @@ function doPost(e) {
 
     const items = Array.isArray(order.items) ? order.items : []
     const itemsSummary = items
-      .map((item) => `${item.name} (${item.variant || 'Classic'}) x${item.quantity}`)
+      .map((item) => `${item.name} (${item.variant || 'Classic'})${item.isPreorder ? ' [PREORDER 15D]' : ''} x${item.quantity}`)
       .join(', ')
     const totalQty = items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0)
 

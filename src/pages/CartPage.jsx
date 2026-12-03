@@ -55,6 +55,11 @@ function CartPage({ cart, subtotal, shipping, discount, updateQuantity, removeFr
                         {item.name}
                       </h2>
                       <p className="mt-1 text-xs text-[#817970] sm:text-sm">{item.variant}</p>
+                      {item.isPreorder && (
+                        <span className="mt-1.5 inline-block rounded-full bg-[#fbf3e1] px-2.5 py-0.5 text-[11px] font-semibold text-[#85642e]">
+                          Preorder · Ships in 15 days
+                        </span>
+                      )}
                     </div>
                     <button
                       type="button"

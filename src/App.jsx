@@ -9,6 +9,7 @@ const AccountPage = lazy(() => import('./pages/AccountPage'))
 const CartPage = lazy(() => import('./pages/CartPage'))
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const OrdersPage = lazy(() => import('./pages/OrdersPage'))
 const ProductPage = lazy(() => import('./pages/ProductPage'))
 const ShopPage = lazy(() => import('./pages/ShopPage'))
 const WishlistPage = lazy(() => import('./pages/WishlistPage'))
@@ -136,6 +137,7 @@ function App() {
             }
           />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
           <Route
             path="/admin"
             element={
