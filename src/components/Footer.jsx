@@ -14,9 +14,9 @@ const SHOP_LINKS = [
 
 const HELP_LINKS = [
   { label: 'Track my order', to: '/orders' },
-  { label: 'Shipping policy', to: '/shop' },
-  { label: 'Our story', to: '/#story' },
-  { label: 'Contact us', to: '/account' },
+  { label: 'Shipping policy', to: '/shipping-policy' },
+  { label: 'Our story', to: '/our-story' },
+  { label: 'Contact us', to: '/contact' },
 ]
 
 const TRUST_BADGES = [
@@ -159,11 +159,11 @@ function Footer() {
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#a59786] sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Dori Taaga. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-4">
-            <Link to="/shop" className="transition hover:text-white">
+            <Link to="/privacy-policy" className="transition hover:text-white">
               Privacy Policy
             </Link>
             <span aria-hidden="true">·</span>
-            <Link to="/shop" className="transition hover:text-white">
+            <Link to="/terms" className="transition hover:text-white">
               Terms & Conditions
             </Link>
             <span aria-hidden="true">·</span>

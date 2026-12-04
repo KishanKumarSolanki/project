@@ -21,7 +21,7 @@ function SupportBubble() {
 
   return (
     <Link
-      to="/#contact"
+      to="/contact"
       aria-label="WhatsApp Support"
       className="fixed bottom-[96px] right-4 z-40 inline-flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_22px_rgba(37,211,102,0.38)] transition duration-200 hover:scale-108 hover:bg-[#20ba59] active:scale-95 sm:right-7 md:bottom-7"
     >

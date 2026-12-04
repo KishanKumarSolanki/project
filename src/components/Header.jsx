@@ -58,8 +58,8 @@ const accountLinks = [
   { label: 'Saved addresses', to: '/account', Icon: MapPin },
   { label: 'My profile', to: '/account', Icon: UserRound },
   { label: 'Help & FAQs', to: '/account', Icon: Star },
-  { label: 'Our story', to: '/#story', Icon: Sparkles },
-  { label: 'Contact us', to: '/#contact', Icon: MessageCircle },
+  { label: 'Our story', to: '/our-story', Icon: Sparkles },
+  { label: 'Contact us', to: '/contact', Icon: MessageCircle },
 ]
 
 function SectionLabel({ children }) {
@@ -174,7 +174,7 @@ function Header({ cartCount, wishlist }) {
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <nav className="mr-3 hidden items-center gap-6 2xl:flex" aria-label="More links">
               <NavLink className={desktopNavLink} to="/shop">Collections</NavLink>
-              <NavLink className={desktopNavLink} to="/#story">Our story</NavLink>
+              <NavLink className={desktopNavLink} to="/our-story">Our story</NavLink>
             </nav>
 
             <Link

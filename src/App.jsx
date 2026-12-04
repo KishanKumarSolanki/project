@@ -13,6 +13,11 @@ const OrdersPage = lazy(() => import('./pages/OrdersPage'))
 const ProductPage = lazy(() => import('./pages/ProductPage'))
 const ShopPage = lazy(() => import('./pages/ShopPage'))
 const WishlistPage = lazy(() => import('./pages/WishlistPage'))
+const ShippingPolicyPage = lazy(() => import('./pages/ShippingPolicyPage'))
+const OurStoryPage = lazy(() => import('./pages/OurStoryPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
+const TermsPage = lazy(() => import('./pages/TermsPage'))
 const AdminPage = lazy(() => import('./components/admin/AdminPage'))
 
 function App() {
@@ -138,6 +143,12 @@ function App() {
           />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
+          <Route path="/our-story" element={<OurStoryPage />} />
+          <Route path="/about" element={<OurStoryPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route
             path="/admin"
             element={
