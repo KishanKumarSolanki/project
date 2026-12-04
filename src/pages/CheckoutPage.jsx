@@ -4,9 +4,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth } from '../firebase'
 import ImageWithFallback from '../components/ImageWithFallback'
-import { EmptyState, Field, OptionCard, StepHeader } from '../components/common/UIPrimitives'
+import { EmptyState, Field, StepHeader } from '../components/common/UIPrimitives'
 import {
-  DELIVERY_OPTIONS,
   ORDERS_STORAGE_KEY,
   ui,
 } from '../constants/store'
@@ -228,6 +227,14 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
                 <strong className="text-[#247b5c]">{placedOrder.paymentDetails.razorpayPaymentId}</strong>
               </div>
             )}
+            {(placedOrder.shiprocket?.shipmentId || placedOrder.shiprocket?.orderId) && (
+              <div className="flex justify-between py-1.5 text-[#71645b]">
+                <span>Shiprocket</span>
+                <strong className="text-[#247b5c]">
+                  #{placedOrder.shiprocket.shipmentId || placedOrder.shiprocket.orderId}
+                </strong>
+              </div>
+            )}
             <div className="flex justify-between py-1.5 text-[#71645b]">
               <span>Delivery</span>
               <strong className="text-[#2c1e19]">{placedOrder.deliveryMethod}</strong>
@@ -344,22 +351,6 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
               <Field label="Country">
                 <input className={ui.input} name="country" value={formData.country} onChange={handleChange} />
               </Field>
-            </div>
-          </div>
-
-          <div className={`${ui.card} ${ui.cardPad}`}>
-            <StepHeader step="3" title="Delivery method" />
-            <div className="grid gap-3 sm:grid-cols-2">
-              {DELIVERY_OPTIONS.map((option) => (
-                <OptionCard
-                  key={option.value}
-                  name="deliveryMethod"
-                  value={option.value}
-                  description={option.description}
-                  checked={formData.deliveryMethod === option.value}
-                  onChange={handleChange}
-                />
-              ))}
             </div>
           </div>
 
