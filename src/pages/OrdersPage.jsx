@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, getDocs, query, where } from 'firebase/firestore'
-import { ArrowRight, Clock, Package, ShoppingBag, Truck } from 'lucide-react'
+import { ArrowRight, Clock, Package, ShoppingBag } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ImageWithFallback from '../components/ImageWithFallback'
 import { EmptyState } from '../components/common/UIPrimitives'
+import ShipmentTracker from '../components/ShipmentTracker'
 import { ORDERS_STORAGE_KEY, ui } from '../constants/store'
 import { auth, db } from '../firebase'
 import { readStorage } from '../services/firestore'
@@ -124,6 +125,11 @@ function OrdersPage() {
               year: 'numeric',
             })
             const trackingReady = !order.isPreorder || daysLeft === 0
+            const shipmentId = order.shiprocket?.shipmentId
+              ? String(order.shiprocket.shipmentId)
+              : ''
+            const awbCode = String(order.awbCode || order.shiprocket?.awbCode || '')
+            const hasTrackingReference = Boolean(shipmentId || awbCode)
 
             return (
               <li key={order.id} className={`${ui.card} p-5 sm:p-7`}>
@@ -199,33 +205,21 @@ function OrdersPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#e6d5b2] bg-[#fbf6ea] p-3.5 text-xs text-[#493b32] sm:text-sm">
-                  {trackingReady ? (
-                    <>
-                      <Truck size={17} className="mt-0.5 shrink-0 text-[#247b5c]" />
-                      <div>
-                        <strong className="text-[#247b5c]">Tracking Active:</strong>{' '}
-                        {order.awbCode
-                          ? `AWB ${order.awbCode}`
-                          : order.shiprocket?.shipmentId
-                            ? `Shiprocket Shipment #${order.shiprocket.shipmentId}`
-                            : 'Your order is ready for tracking / dispatch.'}
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <Clock size={17} className="mt-0.5 shrink-0 text-[#85642e]" />
-                      <div>
-                        <strong className="text-[#85642e]">Preorder Crafting (15-Day Window):</strong>{' '}
-                        Tracking will activate in{' '}
-                        <strong className="text-[#2c1e19]">
-                          {daysLeft} {daysLeft === 1 ? 'day' : 'days'}
-                        </strong>{' '}
-                        (around {dispatchLabel}).
-                      </div>
-                    </>
-                  )}
-                </div>
+                {hasTrackingReference || trackingReady ? (
+                  <ShipmentTracker shipmentId={shipmentId} awbCode={awbCode} />
+                ) : (
+                  <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#e6d5b2] bg-[#fbf6ea] p-3.5 text-xs text-[#493b32] sm:text-sm">
+                    <Clock size={17} className="mt-0.5 shrink-0 text-[#85642e]" />
+                    <div>
+                      <strong className="text-[#85642e]">Preorder Crafting (15-Day Window):</strong>{' '}
+                      Tracking will activate in{' '}
+                      <strong className="text-[#2c1e19]">
+                        {daysLeft} {daysLeft === 1 ? 'day' : 'days'}
+                      </strong>{' '}
+                      (around {dispatchLabel}).
+                    </div>
+                  </div>
+                )}
               </li>
             )
           })}
