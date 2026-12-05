@@ -71,42 +71,44 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Shop links */}
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#d9b676]">
-              Shop
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#c7bba9]">
-              {SHOP_LINKS.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.to}
-                    className="inline-block transition hover:translate-x-0.5 hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="col-span-full grid grid-cols-2 gap-5 sm:col-span-2 lg:col-span-4 lg:gap-10">
+            {/* Shop links */}
+            <div className="min-w-0">
+              <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#d9b676] sm:tracking-[0.2em]">
+                Shop
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#c7bba9]">
+                {SHOP_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
+                      className="inline-block transition hover:translate-x-0.5 hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Customer Care links */}
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#d9b676]">
-              Customer Care
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#c7bba9]">
-              {HELP_LINKS.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.to}
-                    className="inline-block transition hover:translate-x-0.5 hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {/* Customer Care links */}
+            <div className="min-w-0">
+              <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#d9b676] sm:tracking-[0.2em]">
+                Customer Care
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#c7bba9]">
+                {HELP_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
+                      className="inline-block transition hover:translate-x-0.5 hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Newsletter column */}

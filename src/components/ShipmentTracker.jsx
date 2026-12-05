@@ -90,8 +90,8 @@ function ShipmentTracker({ shipmentId, awbCode }) {
   )
 
   return (
-    <div className="mt-4 rounded-xl border border-[#e6d5b2] bg-[#fbf6ea] p-4 text-xs text-[#493b32] sm:text-sm">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="mt-3 rounded-lg border border-[#e6d5b2] bg-[#fbf6ea] p-3 text-[11px] leading-relaxed text-[#493b32] sm:rounded-xl sm:p-4 sm:text-sm">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-semibold text-[#247b5c]">
             {hasLiveTracking ? 'Live shipment tracking' : 'Order status · Preparing for dispatch'}
@@ -102,7 +102,7 @@ function ShipmentTracker({ shipmentId, awbCode }) {
               {tracking.courierName ? ` · ${tracking.courierName}` : ''}
             </p>
           ) : (
-            <p className="mt-1 text-[#71645b]">
+            <p className="mt-0.5 text-[#71645b]">
               Order placed. We’re packing your order; live tracking starts after Shiprocket records its first courier scan.
             </p>
           )}
@@ -128,23 +128,23 @@ function ShipmentTracker({ shipmentId, awbCode }) {
       )}
 
       {!hasLiveTracking ? (
-        <div className="relative mt-7 px-1 pb-1">
+        <div className="relative mt-5 px-1 pb-1">
           <div className="absolute left-[25%] right-[25%] top-[11px] h-1 rounded-full bg-[#e2d9c5]" />
           <div className="absolute left-[25%] top-[11px] h-1 w-[25%] rounded-full bg-[#247b5c]" />
           <div className="relative flex justify-between">
             <div className="flex w-1/2 flex-col items-center text-center">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#247b5c] bg-[#247b5c] text-white">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#247b5c] bg-[#247b5c] text-white sm:h-6 sm:w-6">
                 <Check size={13} strokeWidth={3} />
               </span>
-              <span className="mt-2 text-[10px] font-semibold leading-tight text-[#247b5c]">
+              <span className="mt-1.5 text-[9px] font-semibold leading-tight text-[#247b5c] sm:text-[10px]">
                 Order placed
               </span>
             </div>
             <div className="flex w-1/2 flex-col items-center text-center">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#247b5c] bg-white text-[#247b5c]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#247b5c] bg-white text-[#247b5c] sm:h-6 sm:w-6">
                 <Package size={13} />
               </span>
-              <span className="mt-2 text-[10px] font-semibold leading-tight text-[#247b5c]">
+              <span className="mt-1.5 text-[9px] font-semibold leading-tight text-[#247b5c] sm:text-[10px]">
                 Packing in progress
               </span>
             </div>
@@ -152,7 +152,7 @@ function ShipmentTracker({ shipmentId, awbCode }) {
         </div>
       ) : (
         <>
-          <div className="relative mt-7 px-1 pb-1">
+          <div className="relative mt-5 px-1 pb-1">
             <div className="absolute left-2 right-2 top-[11px] h-1 rounded-full bg-[#e2d9c5]" />
             <div
               className="absolute top-[11px] h-1 rounded-full bg-[#247b5c] transition-[width] duration-700 ease-out"
@@ -171,16 +171,16 @@ function ShipmentTracker({ shipmentId, awbCode }) {
                 return (
                   <div key={milestone} className="flex w-[19%] flex-col items-center text-center">
                     <span
-                      className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${
+                      className={`flex h-5 w-5 items-center justify-center rounded-full border-2 sm:h-6 sm:w-6 ${
                         complete
                           ? 'border-[#247b5c] bg-[#247b5c] text-white'
                           : 'border-[#c9beaa] bg-[#fbf6ea] text-transparent'
                       }`}
                     >
-                      {complete && <Check size={13} strokeWidth={3} />}
+                      {complete && <Check size={11} strokeWidth={3} />}
                     </span>
                     <span
-                      className={`mt-2 text-[9px] leading-tight sm:text-[10px] ${
+                      className={`mt-1.5 text-[8px] leading-tight sm:mt-2 sm:text-[10px] ${
                         complete ? 'font-semibold text-[#247b5c]' : 'text-[#817970]'
                       }`}
                     >

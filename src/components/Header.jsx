@@ -194,8 +194,14 @@ function Header({ cartCount, wishlist }) {
             </div>
 
             <div className="hidden md:block">
-              <IconButton to="/cart" label="Shopping bag" count={cartCount}>
+              <IconButton to="/cart" label="Shopping cart" count={cartCount}>
                 <ShoppingBag size={22} strokeWidth={1.7} />
+              </IconButton>
+            </div>
+
+            <div className="md:hidden">
+              <IconButton to="/cart" label="Shopping cart" count={cartCount}>
+                <ShoppingBag size={21} strokeWidth={1.7} />
               </IconButton>
             </div>
 

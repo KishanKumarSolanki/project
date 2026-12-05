@@ -1,13 +1,13 @@
-import { Heart, Home, LayoutGrid, ShoppingBag, UserRound } from 'lucide-react'
+import { Heart, Home, LayoutGrid, Package, UserRound } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
-function MobileBottomNav({ cartCount, wishlistCount }) {
+function MobileBottomNav({ wishlistCount }) {
   const links = [
     { to: '/', label: 'Home', Icon: Home, end: true },
     { to: '/shop', label: 'Shop', Icon: LayoutGrid, end: true },
     { to: '/wishlist', label: 'Wishlist', Icon: Heart, badge: wishlistCount, end: true },
     { to: '/account', label: 'Account', Icon: UserRound, end: true },
-    { to: '/cart', label: 'Bag', Icon: ShoppingBag, badge: cartCount, end: true },
+    { to: '/orders', label: 'My Orders', Icon: Package, end: true },
   ]
 
   return (
