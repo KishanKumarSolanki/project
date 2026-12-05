@@ -24,9 +24,28 @@ import {
   writeStorage,
 } from '../services/firestore'
 
+const cartKeyFor = (uid) => `${CART_STORAGE_KEY}_${uid || 'guest'}`
+const wishlistKeyFor = (uid) => `${WISHLIST_STORAGE_KEY}_${uid || 'guest'}`
+
+function mergeCartItems(cloudItems = [], guestItems = []) {
+  const merged = new Map()
+  for (const item of [...cloudItems, ...guestItems]) {
+    if (!item?.id) continue
+    const key = `${item.id}::${item.variant || 'Classic'}`
+    const existing = merged.get(key)
+    if (existing) {
+      merged.set(key, { ...existing, quantity: existing.quantity + (Number(item.quantity) || 1) })
+    } else {
+      merged.set(key, item)
+    }
+  }
+  return [...merged.values()]
+}
+
 export function useStorefront() {
-  const [cart, setCart] = useState(() => readStorage(CART_STORAGE_KEY, []))
-  const [wishlist, setWishlist] = useState(() => readStorage(WISHLIST_STORAGE_KEY, []))
+  const initialUid = auth.currentUser?.uid || null
+  const [cart, setCart] = useState(() => readStorage(cartKeyFor(initialUid), []))
+  const [wishlist, setWishlist] = useState(() => readStorage(wishlistKeyFor(initialUid), []))
   const [catalog, setCatalog] = useState([])
   const [categories, setCategories] = useState([])
   const [productsLoaded, setProductsLoaded] = useState(false)
@@ -41,16 +60,26 @@ export function useStorefront() {
   const openLoginPrompt = useCallback(() => setShowLoginPrompt(true), [])
   const closeLoginPrompt = useCallback(() => setShowLoginPrompt(false), [])
 
-  useEffect(() => writeStorage(CART_STORAGE_KEY, cart), [cart])
-  useEffect(() => writeStorage(WISHLIST_STORAGE_KEY, wishlist), [wishlist])
+  const activeUid = firebaseUser?.uid || null
+
+  useEffect(() => {
+    writeStorage(cartKeyFor(activeUid), cart)
+  }, [cart, activeUid])
+
+  useEffect(() => {
+    writeStorage(wishlistKeyFor(activeUid), wishlist)
+  }, [wishlist, activeUid])
 
   useEffect(
     () =>
       onAuthStateChanged(auth, (currentUser) => {
+        const nextUid = currentUser?.uid || null
         setFirebaseUser(currentUser)
         setAuthReady(true)
         setAdminRole(currentUser ? 'checking' : 'signed-out')
         setAdminRoleError('')
+        setCart(readStorage(cartKeyFor(nextUid), []))
+        setWishlist(readStorage(wishlistKeyFor(nextUid), []))
         if (currentUser) {
           setShowLoginPrompt(false)
         }
@@ -119,6 +148,81 @@ export function useStorefront() {
       },
     )
   }, [firebaseUser])
+
+  // Sync per-user wishlist and cart with Firestore so every user has isolated data across devices
+  useEffect(() => {
+    const uid = firebaseUser?.uid
+    if (!uid) return undefined
+
+    let active = true
+    const guestWishlist = readStorage(wishlistKeyFor(null), [])
+    if (guestWishlist.length > 0) {
+      writeStorage(wishlistKeyFor(null), [])
+      Promise.all(
+        guestWishlist.map((productId) =>
+          setDoc(
+            doc(db, 'users', uid, 'wishlist', String(productId)),
+            { productId: String(productId), createdAt: serverTimestamp() },
+            { merge: true },
+          ),
+        ),
+      ).catch(() => {})
+    }
+
+    const unsubscribeWishlist = onSnapshot(
+      collection(db, 'users', uid, 'wishlist'),
+      (snapshot) => {
+        if (!active) return
+        setWishlist(snapshot.docs.map((item) => item.id))
+      },
+      () => {},
+    )
+
+    let migratedGuestCart = false
+    const unsubscribeCart = onSnapshot(
+      doc(db, 'carts', uid),
+      (snapshot) => {
+        if (!active) return
+        const cloudItems = Array.isArray(snapshot.data()?.items) ? snapshot.data().items : []
+        const guestCart = !migratedGuestCart ? readStorage(cartKeyFor(null), []) : []
+        migratedGuestCart = true
+
+        if (guestCart.length > 0) {
+          writeStorage(cartKeyFor(null), [])
+          const merged = mergeCartItems(cloudItems, guestCart)
+          setCart(merged)
+          setDoc(
+            doc(db, 'carts', uid),
+            { items: merged, userId: uid, updatedAt: serverTimestamp() },
+            { merge: true },
+          ).catch(() => {})
+          return
+        }
+
+        setCart(cloudItems)
+      },
+      () => {},
+    )
+
+    return () => {
+      active = false
+      unsubscribeWishlist()
+      unsubscribeCart()
+    }
+  }, [firebaseUser])
+
+  const persistCartToCloud = useCallback(
+    (nextCart) => {
+      const uid = firebaseUser?.uid
+      if (!uid) return
+      setDoc(
+        doc(db, 'carts', uid),
+        { items: nextCart, userId: uid, updatedAt: serverTimestamp() },
+        { merge: true },
+      ).catch(() => {})
+    },
+    [firebaseUser],
+  )
 
   const handleAddProduct = async (product) => {
     const productRef = doc(collection(db, 'products'))
@@ -252,12 +356,10 @@ export function useStorefront() {
 
     const isPreorder = Number(product.stock) < 1
     const maxAllowed = isPreorder ? 10 : Number(product.stock)
+    const existing = cart.find((item) => item.id === product.id && item.variant === variant)
 
-    setCart((current) => {
-      const existing = current.find((item) => item.id === product.id && item.variant === variant)
-
-      if (existing) {
-        return current.map((item) =>
+    const nextCart = existing
+      ? cart.map((item) =>
           item.id === product.id && item.variant === variant
             ? {
                 ...item,
@@ -266,45 +368,61 @@ export function useStorefront() {
               }
             : item,
         )
-      }
+      : [
+          ...cart,
+          {
+            id: product.id,
+            name: product.name,
+            variant,
+            image: product.images[0],
+            price: product.discountedPrice,
+            quantity: Math.min(quantity, maxAllowed),
+            isPreorder,
+          },
+        ]
 
-      return [
-        ...current,
-        {
-          id: product.id,
-          name: product.name,
-          variant,
-          image: product.images[0],
-          price: product.discountedPrice,
-          quantity: Math.min(quantity, maxAllowed),
-          isPreorder,
-        },
-      ]
-    })
+    setCart(nextCart)
+    persistCartToCloud(nextCart)
   }
 
-  const updateQuantity = (productId, variant, delta) =>
-    setCart((current) =>
-      current.flatMap((item) => {
-        if (item.id !== productId || item.variant !== variant) return [item]
-        const nextQuantity = item.quantity + delta
-        return nextQuantity <= 0 ? [] : [{ ...item, quantity: nextQuantity }]
-      }),
-    )
+  const updateQuantity = (productId, variant, delta) => {
+    const nextCart = cart.flatMap((item) => {
+      if (item.id !== productId || item.variant !== variant) return [item]
+      const nextQuantity = item.quantity + delta
+      return nextQuantity <= 0 ? [] : [{ ...item, quantity: nextQuantity }]
+    })
+    setCart(nextCart)
+    persistCartToCloud(nextCart)
+  }
 
-  const removeFromCart = (productId, variant) =>
-    setCart((current) =>
-      current.filter((item) => !(item.id === productId && item.variant === variant)),
-    )
+  const removeFromCart = (productId, variant) => {
+    const nextCart = cart.filter((item) => !(item.id === productId && item.variant === variant))
+    setCart(nextCart)
+    persistCartToCloud(nextCart)
+  }
 
-  const clearCart = () => setCart([])
+  const clearCart = () => {
+    setCart([])
+    persistCartToCloud([])
+  }
 
-  const toggleWishlist = (productId) =>
+  const toggleWishlist = (productId) => {
+    const id = String(productId)
+    const uid = firebaseUser?.uid
+    const exists = wishlist.includes(id)
+
     setWishlist((current) =>
-      current.includes(productId)
-        ? current.filter((id) => id !== productId)
-        : [...current, productId],
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
     )
+
+    if (uid) {
+      const ref = doc(db, 'users', uid, 'wishlist', id)
+      const op = exists
+        ? deleteDoc(ref)
+        : setDoc(ref, { productId: id, createdAt: serverTimestamp() }, { merge: true })
+      op.catch(() => {})
+    }
+  }
 
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart])
   const subtotal = useMemo(

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
-import { collection, getDocs, query, where } from 'firebase/firestore'
+import { collection, onSnapshot, query, where } from 'firebase/firestore'
 import { ArrowRight, Clock, Package, ShoppingBag } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ImageWithFallback from '../components/ImageWithFallback'
@@ -18,13 +18,21 @@ function OrdersPage() {
   const [ordersLoading, setOrdersLoading] = useState(false)
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    let unsubscribeOrders = null
+
+    const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
+      if (unsubscribeOrders) {
+        unsubscribeOrders()
+        unsubscribeOrders = null
+      }
+
       setUser(currentUser)
       setAuthLoading(false)
 
       const allLocalOrders = readStorage(ORDERS_STORAGE_KEY, [])
       if (!currentUser) {
         setOrders(allLocalOrders.filter((order) => !order?.userId && !order?.uid))
+        setOrdersLoading(false)
         return
       }
 
@@ -33,27 +41,34 @@ function OrdersPage() {
       )
 
       setOrdersLoading(true)
-      try {
-        const q = query(collection(db, 'orders'), where('userId', '==', currentUser.uid))
-        const snapshot = await getDocs(q)
-        const cloudOrders = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))
-        const merged = new Map()
-        for (const order of [...cloudOrders, ...userLocalOrders]) {
-          if (order?.id && !merged.has(order.id)) merged.set(order.id, order)
-        }
-        const sorted = [...merged.values()].sort((a, b) => {
-          const timeA = a.createdAt?.toMillis?.() || new Date(a.createdAt || 0).getTime()
-          const timeB = b.createdAt?.toMillis?.() || new Date(b.createdAt || 0).getTime()
-          return timeB - timeA
-        })
-        setOrders(sorted)
-      } catch {
-        setOrders(userLocalOrders)
-      } finally {
-        setOrdersLoading(false)
-      }
+      const q = query(collection(db, 'orders'), where('userId', '==', currentUser.uid))
+      unsubscribeOrders = onSnapshot(
+        q,
+        (snapshot) => {
+          const cloudOrders = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))
+          const merged = new Map()
+          for (const order of [...cloudOrders, ...userLocalOrders]) {
+            if (order?.id && !merged.has(order.id)) merged.set(order.id, order)
+          }
+          const sorted = [...merged.values()].sort((a, b) => {
+            const timeA = a.createdAt?.toMillis?.() || new Date(a.createdAt || 0).getTime()
+            const timeB = b.createdAt?.toMillis?.() || new Date(b.createdAt || 0).getTime()
+            return timeB - timeA
+          })
+          setOrders(sorted)
+          setOrdersLoading(false)
+        },
+        () => {
+          setOrders(userLocalOrders)
+          setOrdersLoading(false)
+        },
+      )
     })
-    return unsubscribe
+
+    return () => {
+      unsubscribeAuth()
+      if (unsubscribeOrders) unsubscribeOrders()
+    }
   }, [])
 
   if (authLoading || ordersLoading) {
