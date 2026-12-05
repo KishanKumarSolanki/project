@@ -34,7 +34,11 @@ function ProductCard({ product, addToCart, toggleWishlist, isWishlisted, classNa
           <h3 className="truncate text-[17px] font-semibold tracking-tight text-[#2c1e19] sm:text-lg">{product.name}</h3>
         </Link>
         <div className="mt-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 text-[#c7bda8]" aria-label={`${product.rating} out of 5 stars`}>
+          <div
+            className="flex items-center gap-1 text-[#c7bda8]"
+            role="img"
+            aria-label={`${product.rating} out of 5 stars`}
+          >
             {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={15} fill={star <= Math.round(product.rating) ? 'currentColor' : 'none'} />)}
             <span className="ml-1 text-sm text-[#71645b]">({product.reviews})</span>
           </div>

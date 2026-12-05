@@ -97,6 +97,7 @@ function TestimonialsSection() {
                 <span className="block h-7 text-4xl leading-none text-[#e5dcc9]">“</span>
                 <div
                   className="mt-2 flex gap-1 text-[#b88a3e]"
+                  role="img"
                   aria-label="5 out of 5 stars"
                 >
                   {[1, 2, 3, 4, 5].map((star) => (

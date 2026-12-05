@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "name": "Dori Taaga",
+  "url": "https://doritaaga.vercel.app/",
+  "description": "Handwoven sarees and artisan-crafted drapes made by master weavers across India.",
+  "resources": [
+    {
+      "type": "website",
+      "url": "https://doritaaga.vercel.app/",
+      "name": "Dori Taaga homepage",
+      "description": "Discover handwoven sarees and artisan-crafted drapes."
+    },
+    {
+      "type": "collection",
+      "url": "https://doritaaga.vercel.app/shop",
+      "name": "Saree collections",
+      "description": "Browse all sarees, new arrivals, and best sellers."
+    },
+    {
+      "type": "support",
+      "url": "https://doritaaga.vercel.app/contact",
+      "name": "Customer support",
+      "description": "Contact Dori Taaga for help with orders and products."
+    }
+  ]
+}
