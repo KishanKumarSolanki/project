@@ -7,8 +7,12 @@ function CategorySection({ categories }) {
   const sectionRef = useRef(null)
   const scrollRef = useRef(null)
   const scrollPosRef = useRef(0)
+  const expectedScrollLeftRef = useRef(0)
   const halfWidthRef = useRef(0)
-  const [isPaused, setIsPaused] = useState(false)
+  const isHoveredRef = useRef(false)
+  const isTouchingRef = useRef(false)
+  const isUserScrollingRef = useRef(false)
+  const resumeTimerRef = useRef(null)
   const [isVisible, setIsVisible] = useState(true)
 
   const visibleCategories = categories.slice(0, 10)
@@ -46,49 +50,89 @@ function CategorySection({ categories }) {
 
   useEffect(() => {
     const container = scrollRef.current
-    if (!container || !shouldLoop || isPaused || !isVisible) return undefined
+    if (!container || !shouldLoop || !isVisible) return undefined
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion) return undefined
 
     let frameId
     let lastTime = performance.now()
-    const pixelsPerSecond = 42
+    const pixelsPerSecond = 38
 
     const step = (now) => {
-      if (document.hidden) {
-        lastTime = now
-        frameId = window.requestAnimationFrame(step)
-        return
-      }
-
       const delta = Math.min(now - lastTime, 50)
       lastTime = now
 
-      const halfWidth = halfWidthRef.current
-      if (halfWidth > 0) {
-        scrollPosRef.current += (pixelsPerSecond * delta) / 1000
-        if (scrollPosRef.current >= halfWidth) {
-          scrollPosRef.current -= halfWidth
+      if (
+        !document.hidden &&
+        !isHoveredRef.current &&
+        !isTouchingRef.current &&
+        !isUserScrollingRef.current
+      ) {
+        const halfWidth = halfWidthRef.current
+        if (halfWidth > 0) {
+          scrollPosRef.current += (pixelsPerSecond * delta) / 1000
+          if (scrollPosRef.current >= halfWidth) {
+            scrollPosRef.current -= halfWidth
+          }
+          container.scrollLeft = scrollPosRef.current
+          expectedScrollLeftRef.current = container.scrollLeft
         }
-        container.scrollLeft = scrollPosRef.current
       }
 
       frameId = window.requestAnimationFrame(step)
     }
 
     frameId = window.requestAnimationFrame(step)
-    return () => window.cancelAnimationFrame(frameId)
-  }, [isPaused, isVisible, shouldLoop])
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current)
+    }
+  }, [isVisible, shouldLoop])
 
-  const handleManualScroll = () => {
-    if (isPaused && scrollRef.current) {
+  const scheduleAutoResume = () => {
+    if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current)
+    resumeTimerRef.current = window.setTimeout(() => {
+      isUserScrollingRef.current = false
+      if (scrollRef.current) {
+        scrollPosRef.current = scrollRef.current.scrollLeft
+        expectedScrollLeftRef.current = scrollRef.current.scrollLeft
+      }
+    }, 1200)
+  }
+
+  const handleTouchStart = () => {
+    isTouchingRef.current = true
+    isUserScrollingRef.current = true
+    if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current)
+    if (scrollRef.current) {
       scrollPosRef.current = scrollRef.current.scrollLeft
     }
   }
 
+  const handleTouchEnd = () => {
+    isTouchingRef.current = false
+    scheduleAutoResume()
+  }
+
+  const handleManualScroll = () => {
+    const container = scrollRef.current
+    if (!container) return
+
+    if (
+      isTouchingRef.current ||
+      isHoveredRef.current ||
+      Math.abs(container.scrollLeft - expectedScrollLeftRef.current) > 2
+    ) {
+      isUserScrollingRef.current = true
+      scrollPosRef.current = container.scrollLeft
+      expectedScrollLeftRef.current = container.scrollLeft
+      scheduleAutoResume()
+    }
+  }
+
   return (
-    <section ref={sectionRef} className="py-9 sm:py-16" id="collections">
+    <section ref={sectionRef} className="overflow-x-clip py-9 sm:py-16" id="collections">
       <div className="mx-auto max-w-7xl px-4 sm:px-7">
         <div className="mb-6 flex items-end justify-between gap-3 sm:mb-8 sm:gap-4">
           <div className="min-w-0 text-left">
@@ -112,12 +156,18 @@ function CategorySection({ categories }) {
 
         <div
           ref={scrollRef}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => setIsPaused(false)}
+          onMouseEnter={() => {
+            isHoveredRef.current = true
+          }}
+          onMouseLeave={() => {
+            isHoveredRef.current = false
+            scheduleAutoResume()
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
           onScroll={handleManualScroll}
-          className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:gap-5 sm:px-0"
+          className="-mx-4 flex gap-4 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:gap-5 sm:px-0"
         >
           {displayCategories.map((category, index) => (
             <Link
