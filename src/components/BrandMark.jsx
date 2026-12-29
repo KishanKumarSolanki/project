@@ -18,7 +18,8 @@ function BrandMark({ alignStart = false, light = false, hideTextOnMobile = false
         alt="Dori Taaga"
       />
       <span
-        className={`whitespace-nowrap font-serif text-[22px] font-semibold tracking-[0.04em] sm:text-[26px] ${
+        style={{ fontFamily: "'Great Vibes', cursive" }}
+        className={`whitespace-nowrap text-[28px] font-normal leading-none tracking-normal sm:text-[34px] ${
           light ? 'text-[#f8f5e9]' : 'text-[#2c1e19]'
         } ${hideTextOnMobile ? 'hidden md:inline' : ''}`}
       >

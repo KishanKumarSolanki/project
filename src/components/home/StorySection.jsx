@@ -1,20 +1,27 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { CharkhaMotif } from './CharkhaMotif'
 
 function StorySection() {
   return (
-    <section id="story" className="px-4 py-12 sm:px-7 sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <section
+      id="story"
+      className="relative overflow-hidden border-y border-[#eadfc8] bg-gradient-to-b from-[#fffaf0] via-[#fbf4e3] to-[#fffaf0] px-4 py-14 sm:px-7 sm:py-22"
+    >
+      {/* Large heritage Charkha watermark woven gently behind story copy */}
+      <CharkhaMotif className="pointer-events-none absolute -left-12 top-1/2 h-[330px] w-[520px] -translate-y-1/2 text-[#b88a3e] opacity-[0.075]" />
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left column: Heritage story, stats & CTA */}
         <div className="text-center lg:col-span-6 lg:text-left">
-          <span className="mb-4 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#81622f] lg:justify-start">
-            <span className="h-2.5 w-2.5 rotate-45 bg-[#b88a3e]" />
+          <span className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#dfd2b6] bg-[#fffdf7]/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#81622f] shadow-2xs lg:justify-start">
+            <span className="h-2 w-2 rotate-45 bg-[#b88a3e]" />
             Our heritage
           </span>
 
           <h2
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            className="text-[44px] font-semibold leading-[1.05] tracking-[-0.02em] text-[#2c1e19] sm:text-6xl"
+            className="text-[42px] font-semibold leading-[1.06] tracking-[-0.02em] text-[#2c1e19] sm:text-6xl"
           >
             Handcrafted
             <br />
@@ -26,25 +33,31 @@ function StorySection() {
             </span>
           </h2>
 
-          <span className="mx-auto mt-6 block h-0.5 w-14 bg-[#b88a3e] lg:mx-0" />
+          <span className="mx-auto mt-6 block h-0.5 w-16 bg-gradient-to-r from-[#b88a3e] to-transparent lg:mx-0" />
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-[#71645b] sm:text-lg sm:leading-8 lg:mx-0">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#675b51] sm:text-lg sm:leading-8 lg:mx-0">
             Discover the elegance of Indian handwoven sarees, crafted with timeless artistry and
             intricate designs. Each saree is a story of tradition — woven by skilled artisans who
             carry forward generations of heritage.
           </p>
 
-          <div className="mx-auto mt-8 grid max-w-lg grid-cols-3 gap-4 sm:mt-10 sm:gap-8 lg:mx-0">
+          <div className="mx-auto mt-8 grid max-w-lg grid-cols-3 gap-3 sm:mt-9 sm:gap-4 lg:mx-0">
             {[
               ['500+', 'Artisans'],
               ['20+', 'Craft clusters'],
               ['1000+', 'Unique weaves'],
             ].map(([value, label]) => (
-              <div key={label}>
-                <strong className="block text-2xl font-semibold tracking-tight text-[#2c1e19] sm:text-4xl">
+              <div
+                key={label}
+                className="rounded-2xl border border-[#e4d9c3] bg-[#fffdf7]/85 px-3 py-4 shadow-[0_6px_20px_-14px_rgba(44,30,25,0.22)] backdrop-blur-xs"
+              >
+                <strong
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="block text-2xl font-semibold tracking-tight text-[#2c1e19] sm:text-3xl"
+                >
                   {value}
                 </strong>
-                <span className="mt-1.5 block text-[10px] font-medium uppercase leading-4 tracking-[0.16em] text-[#71645b] sm:text-xs">
+                <span className="mt-1 block text-[10px] font-semibold uppercase leading-4 tracking-[0.14em] text-[#7a6d61] sm:text-xs">
                   {label}
                 </span>
               </div>
@@ -53,9 +66,10 @@ function StorySection() {
 
           <Link
             to="/shop"
-            className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-lg border border-[#2c1e19] px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#2c1e19] transition hover:bg-[#2c1e19] hover:text-white sm:mt-10"
+            className="group mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#2c1e19] px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#fffdf7] shadow-sm transition hover:bg-[#49352c] hover:shadow-md sm:mt-9"
           >
-            The Collection <ArrowRight size={16} />
+            The Collection
+            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
 
@@ -65,7 +79,7 @@ function StorySection() {
           <div className="flex flex-col gap-3.5 sm:gap-4">
             <Link
               to="/shop"
-              className="group relative h-[260px] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#2c1e19] sm:h-[340px]"
+              className="group relative h-[260px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-[0_16px_40px_-18px_rgba(44,30,25,0.4)] sm:h-[340px]"
             >
               <img
                 src="/images/DSC_0437.webp"
@@ -75,6 +89,7 @@ function StorySection() {
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-white/15 transition group-hover:border-[#d9b676]/45" />
               <div className="absolute inset-x-0 bottom-0 flex flex-col items-center p-4 text-center sm:p-6">
                 <div className="flex w-full items-center justify-center gap-2.5 text-white">
                   <span className="h-px w-5 bg-white/70 sm:w-8" />
@@ -83,13 +98,13 @@ function StorySection() {
                   </span>
                   <span className="h-px w-5 bg-white/70 sm:w-8" />
                 </div>
-                <span className="mt-3 inline-flex items-center justify-center rounded-md bg-white px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2c1e19] shadow-sm transition group-hover:bg-[#d9b676]">
+                <span className="mt-3 inline-flex items-center justify-center rounded-full bg-white px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2c1e19] shadow-sm transition group-hover:bg-[#d9b676]">
                   Shop Now
                 </span>
               </div>
             </Link>
 
-            <div className="group relative h-[145px] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#2c1e19] sm:h-[180px]">
+            <div className="group relative h-[145px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[180px]">
               <img
                 src="/images/DSC_0448.webp"
                 alt="Floral handloom saree drape"
@@ -102,7 +117,7 @@ function StorySection() {
 
           {/* Right sub-column */}
           <div className="flex flex-col gap-3.5 sm:gap-4">
-            <div className="group relative h-[135px] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#2c1e19] sm:h-[168px]">
+            <div className="group relative h-[135px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[168px]">
               <img
                 src="/images/DSC_0453.webp"
                 alt="Ivory rose handwoven silk linen saree"
@@ -112,7 +127,7 @@ function StorySection() {
               />
             </div>
 
-            <div className="group relative h-[135px] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#2c1e19] sm:h-[168px]">
+            <div className="group relative h-[135px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[168px]">
               <img
                 src="/images/DSC_0639.webp"
                 alt="Aqua mint artisan handloom saree"
@@ -122,7 +137,7 @@ function StorySection() {
               />
             </div>
 
-            <div className="group relative h-[120px] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#2c1e19] sm:h-[168px]">
+            <div className="group relative h-[120px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[168px]">
               <img
                 src="/images/Screenshot_20261005_171115_Gallery.webp"
                 alt="Traditional handloom weave detail"

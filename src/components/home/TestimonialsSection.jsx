@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Star } from 'lucide-react'
+import { CharkhaMotif } from './CharkhaMotif'
 
 const REVIEWS = [
   {
@@ -64,34 +65,38 @@ function TestimonialsSection() {
 
   return (
     <section
-      className="bg-[#fffdf7] px-4 py-14 sm:px-7 sm:py-20"
+      className="relative overflow-hidden bg-[#fffdf7] px-4 py-14 sm:px-7 sm:py-22"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
     >
-      <div className="mx-auto max-w-7xl">
+      <CharkhaMotif className="pointer-events-none absolute -right-12 bottom-6 h-[250px] w-[380px] text-[#b88a3e] opacity-[0.045]" />
+      <div className="relative mx-auto max-w-7xl">
         <div className="text-center sm:text-left">
-          <span className="mb-5 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#81622f] sm:justify-start">
+          <span className="mb-4 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#81622f] sm:justify-start">
             <span className="h-2.5 w-2.5 rotate-45 bg-[#b88a3e]" />
             What our customers say
           </span>
-          <h2 className="text-[38px] font-semibold leading-tight tracking-[-0.04em] text-[#2c1e19] sm:text-6xl">
+          <h2
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            className="text-[36px] font-semibold leading-tight tracking-tight text-[#2c1e19] sm:text-5xl"
+          >
             Voices of <span className="text-[#85642e]">Elegance</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-[#71645b] sm:mx-0 sm:text-xl sm:leading-8">
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-[#71645b] sm:mx-0 sm:text-lg sm:leading-8">
             Real stories from women who wear our sarees to their most cherished moments
           </p>
         </div>
 
         <div
           ref={scrollRef}
-          className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none] sm:mt-14 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+          className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none] sm:mt-12 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
         >
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-[26px] border border-[#ddd4bf] bg-[#faf7ed] p-6 shadow-[0_10px_30px_rgba(44,30,25,0.06)] sm:p-7 md:w-auto md:max-w-none"
+              className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-[24px] border border-[#e2d9c5] border-t-2 border-t-[#d4a95a] bg-[#faf7ed] p-6 shadow-[0_12px_30px_rgba(44,30,25,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(44,30,25,0.1)] sm:p-7 md:w-auto md:max-w-none"
             >
               <div>
                 <span className="block h-7 text-4xl leading-none text-[#e5dcc9]">“</span>

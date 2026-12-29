@@ -161,7 +161,10 @@ function Header({ cartCount, wishlist }) {
             className="flex min-w-0 flex-1 items-center justify-center md:hidden"
             aria-label="Dori Taaga home"
           >
-            <span className="whitespace-nowrap font-serif text-[23px] font-semibold tracking-[0.04em] text-[#2c1e19]">
+            <span
+              style={{ fontFamily: "'Great Vibes', cursive" }}
+              className="whitespace-nowrap pt-0.5 text-[31px] font-normal leading-none tracking-normal text-[#2c1e19]"
+            >
               Dori Taaga
             </span>
           </Link>

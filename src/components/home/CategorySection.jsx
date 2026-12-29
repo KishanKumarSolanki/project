@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ImageWithFallback from '../ImageWithFallback'
+import { CharkhaMotif } from './CharkhaMotif'
 
 function CategorySection({ categories }) {
   const sectionRef = useRef(null)
@@ -132,15 +133,23 @@ function CategorySection({ categories }) {
   }
 
   return (
-    <section ref={sectionRef} className="overflow-x-clip py-9 sm:py-16" id="collections">
-      <div className="mx-auto max-w-7xl px-4 sm:px-7">
-        <div className="mb-6 flex items-end justify-between gap-3 sm:mb-8 sm:gap-4">
+    <section
+      ref={sectionRef}
+      className="relative overflow-x-clip border-b border-[#eadfc8] bg-gradient-to-b from-[#fffaf0] to-[#fbf6ea] py-10 sm:py-16"
+      id="collections"
+    >
+      <CharkhaMotif className="pointer-events-none absolute -right-14 top-4 h-[260px] w-[400px] text-[#b88a3e] opacity-[0.06]" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-7">
+        <div className="mb-6 flex items-end justify-between gap-3 sm:mb-9 sm:gap-4">
           <div className="min-w-0 text-left">
             <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#81622f]">
               <span className="h-2.5 w-2.5 rotate-45 bg-[#b88a3e]" />
-              Browse
+              Browse Weaves
             </span>
-            <h2 className="text-[28px] font-semibold leading-tight tracking-[-0.04em] text-[#2c1e19] sm:text-5xl">
+            <h2
+              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              className="text-[28px] font-semibold leading-tight tracking-tight text-[#2c1e19] sm:text-5xl"
+            >
               Shop by category
             </h2>
           </div>
@@ -173,21 +182,27 @@ function CategorySection({ categories }) {
             <Link
               key={`${category.id || category.name}-${index}`}
               to={`/shop?category=${encodeURIComponent(category.name)}`}
-              className="group relative h-[300px] w-[76vw] max-w-[320px] shrink-0 overflow-hidden rounded-[28px] border border-[#e2d9c5] bg-[#513c34] sm:h-[340px] sm:w-[320px] lg:w-[380px]"
+              className="group relative h-[300px] w-[76vw] max-w-[320px] shrink-0 overflow-hidden rounded-[26px] border border-[#dfd4bf] bg-[#513c34] shadow-[0_14px_34px_-16px_rgba(44,30,25,0.28)] transition duration-500 hover:-translate-y-1 hover:border-[#b88a3e] sm:h-[340px] sm:w-[320px] lg:w-[380px]"
             >
               <ImageWithFallback
                 src={category.image}
                 alt={category.name}
                 className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#211713]/85 via-[#211713]/10 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1f1511]/90 via-[#1f1511]/20 to-transparent" />
+              <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-white/15 transition duration-500 group-hover:border-[#d9b676]/45" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                <span className="block text-2xl font-semibold tracking-tight">
+                <span
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="block text-2xl font-semibold tracking-tight sm:text-[26px]"
+                >
                   {category.name.replace(' Sarees', '')}
                 </span>
-                <span className="mt-1 block text-sm text-white/80">{category.accent}</span>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
-                  Shop now <ArrowRight size={17} />
+                {category.accent && (
+                  <span className="mt-1 block line-clamp-1 text-sm text-white/80">{category.accent}</span>
+                )}
+                <span className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f7efe4] backdrop-blur-xs transition group-hover:border-[#d9b676] group-hover:bg-[#d9b676] group-hover:text-[#1d1410]">
+                  Shop now <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
               </div>
             </Link>
