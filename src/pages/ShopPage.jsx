@@ -10,9 +10,19 @@ function ShopPage({ toggleWishlist, wishlist, products, categories }) {
   const maxPrice = rawMaxPrice ? Number(rawMaxPrice) : Infinity
 
   const availableShopTabs = useMemo(() => {
+    const suitCategories = categories.filter((category) =>
+      /\bsuits?\b/i.test(String(category.name || '').trim()),
+    )
+    const regularCategories = categories.filter(
+      (category) => !/\bsuits?\b/i.test(String(category.name || '').trim()),
+    )
+
     return [
       { name: 'All', category: 'All', productCategory: 'All' },
-      ...categories.map((category) => ({
+      ...(suitCategories.length
+        ? [{ name: 'Suit', category: 'Suit', productCategory: 'Suit' }]
+        : []),
+      ...regularCategories.map((category) => ({
         name: category.name.replace(/ Sarees$/, ''),
         category: category.name,
         productCategory: category.name,
@@ -47,7 +57,9 @@ function ShopPage({ toggleWishlist, wishlist, products, categories }) {
         const matchesCategory =
           productCategory === 'All' ||
           productCategory === 'Sale' ||
-          product.category.trim().toLowerCase() === productCategory.trim().toLowerCase()
+          (productCategory === 'Suit'
+            ? /\bsuits?\b/i.test(String(product.category || '').trim())
+            : product.category.trim().toLowerCase() === productCategory.trim().toLowerCase())
         const matchesSale = productCategory !== 'Sale' || product.discount > 0
         const matchesPrice = product.discountedPrice <= maxPrice
         return matchesSearch && matchesCategory && matchesSale && matchesPrice

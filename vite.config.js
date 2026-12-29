@@ -156,9 +156,11 @@ function orderFulfillDevMiddleware(env) {
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
+  const envDir = 'src'
+  const env = loadEnv(mode, envDir, '')
 
   return {
+    envDir,
     server: {
       headers: {
         'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
