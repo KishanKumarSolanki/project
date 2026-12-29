@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ImageWithFallback from '../components/ImageWithFallback'
@@ -7,10 +6,7 @@ import { ui } from '../constants/store'
 import { formatPrice } from '../utils/formatPrice'
 
 function CartPage({ cart, subtotal, shipping, discount, updateQuantity, removeFromCart }) {
-  const [couponInput, setCouponInput] = useState('')
-  const [appliedCoupon, setAppliedCoupon] = useState('')
-
-  const discountValue = appliedCoupon === 'NEW10' ? 699 : discount
+  const discountValue = Math.round(Number(discount) || 0)
   const total = Math.max(subtotal + shipping - discountValue, 0)
 
   if (!cart.length) {
@@ -109,36 +105,17 @@ function CartPage({ cart, subtotal, shipping, discount, updateQuantity, removeFr
               <dt className="text-[#71645b]">Subtotal</dt>
               <dd className="text-[#2c1e19]">{formatPrice(subtotal)}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-[#71645b]">
-                Discount{appliedCoupon === 'NEW10' ? ' (NEW10)' : ' (12%)'}
-              </dt>
-              <dd className="text-[#247b5c]">−{formatPrice(discountValue)}</dd>
-            </div>
+            {discountValue > 0 && (
+              <div className="flex justify-between">
+                <dt className="text-[#71645b]">Discount</dt>
+                <dd className="text-[#247b5c]">−{formatPrice(discountValue)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-[#71645b]">Shipping</dt>
               <dd className="text-[#2c1e19]">{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>
             </div>
           </dl>
-
-          <form
-            className="mt-4 flex gap-2"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setAppliedCoupon(couponInput.trim().toUpperCase())
-            }}
-          >
-            <input
-              className={ui.input}
-              value={couponInput}
-              onChange={(event) => setCouponInput(event.target.value)}
-              placeholder="Coupon code"
-              aria-label="Coupon code"
-            />
-            <button type="submit" className={`${ui.btnSecondary} shrink-0`}>
-              Apply
-            </button>
-          </form>
 
           <div className="mt-5 flex items-center justify-between">
             <span className="font-semibold text-[#2c1e19]">Total</span>

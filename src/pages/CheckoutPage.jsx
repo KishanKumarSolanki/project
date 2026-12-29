@@ -39,7 +39,7 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
   const [placedOrder, setPlacedOrder] = useState(null)
   const [formData, setFormData] = useState(INITIAL_CHECKOUT_FORM)
 
-  const discountAmount = Math.round(discount)
+  const discountAmount = Math.round(Number(discount) || 0)
   const grandTotal = Math.max(subtotal - discountAmount + shipping, 0)
   const hasPreorderItems = cart.some((item) => item.isPreorder)
 
@@ -404,10 +404,12 @@ function CheckoutPage({ cart, subtotal, shipping, discount, onOrderPlaced }) {
               <dt className="text-[#71645b]">Subtotal</dt>
               <dd className="text-[#2c1e19]">{formatPrice(subtotal)}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-[#71645b]">Discount (12%)</dt>
-              <dd className="text-[#247b5c]">−{formatPrice(discountAmount)}</dd>
-            </div>
+            {discountAmount > 0 && (
+              <div className="flex justify-between">
+                <dt className="text-[#71645b]">Discount</dt>
+                <dd className="text-[#247b5c]">−{formatPrice(discountAmount)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-[#71645b]">Shipping</dt>
               <dd className="text-[#2c1e19]">{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>

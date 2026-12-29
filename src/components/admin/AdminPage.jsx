@@ -36,6 +36,7 @@ import {
   Wallet,
   X,
   FolderPlus,
+  GripVertical,
   Palette,
   Link2,
 } from 'lucide-react'
@@ -337,7 +338,9 @@ function AdminPage({
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [isDeleting, setIsDeleting] = useState(false)
   const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
+  const [, setNotice] = useState('')
+  const [draggedImageIndex, setDraggedImageIndex] = useState(null)
+  const [dropImageIndex, setDropImageIndex] = useState(null)
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -402,6 +405,8 @@ function AdminPage({
   const resetProductForm = () => {
     setForm(EMPTY_PRODUCT)
     setImageUrlInput('')
+    setDraggedImageIndex(null)
+    setDropImageIndex(null)
     setInlineCategoryEditId(null)
     setInlineCategoryEditName('')
     setShowInlineCategoryCreator(false)
@@ -469,6 +474,22 @@ function AdminPage({
     const msg = `${normalizedUrls.length} image ${normalizedUrls.length === 1 ? 'URL added' : 'URLs added'}.`
     setNotice(msg)
     toast.success(msg)
+  }
+
+  const handleDropImage = (event, targetIndex) => {
+    event.preventDefault()
+    const sourceIndex = draggedImageIndex
+    setDraggedImageIndex(null)
+    setDropImageIndex(null)
+
+    if (sourceIndex === null || sourceIndex === targetIndex) return
+
+    setForm((current) => {
+      const images = [...current.images]
+      const [movedImage] = images.splice(sourceIndex, 1)
+      images.splice(targetIndex, 0, movedImage)
+      return { ...current, images }
+    })
   }
 
   const handleProductSubmit = async (event) => {
@@ -1236,26 +1257,50 @@ function AdminPage({
                     </div>
 
                     {form.images.length > 0 && (
-                      <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
-                        {form.images.map((image, index) => (
-                          <div key={`${image}-${index}`} className="group relative aspect-square overflow-hidden rounded-2xl bg-[#f3eee3] ring-1 ring-[#ece5d8]">
-                            <ImageWithFallback src={image} alt={`Product ${index + 1}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                            {index === 0 && (
-                              <span className="absolute left-1.5 top-1.5 rounded-md bg-[#241f18]/80 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#e4c48a] backdrop-blur">
-                                Cover
-                              </span>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => setForm((current) => ({ ...current, images: current.images.filter((_, imageIndex) => imageIndex !== index) }))}
-                              aria-label={`Remove image ${index + 1}`}
-                              className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white opacity-100 backdrop-blur transition hover:bg-rose-600 sm:opacity-0 sm:group-hover:opacity-100"
+                      <>
+                        <p className="mt-4 text-xs text-[#a39a8a]">Drag images to reorder them. The first image is used as the cover image.</p>
+                        <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-5">
+                          {form.images.map((image, index) => (
+                            <div
+                              key={`${image}-${index}`}
+                              draggable={!isSaving}
+                              onDragStart={(event) => {
+                                setDraggedImageIndex(index)
+                                event.dataTransfer.effectAllowed = 'move'
+                                event.dataTransfer.setData('text/plain', String(index))
+                              }}
+                              onDragEnd={() => {
+                                setDraggedImageIndex(null)
+                                setDropImageIndex(null)
+                              }}
+                              onDragOver={(event) => {
+                                event.preventDefault()
+                                event.dataTransfer.dropEffect = 'move'
+                                setDropImageIndex(index)
+                              }}
+                              onDragLeave={(event) => {
+                                if (!event.currentTarget.contains(event.relatedTarget)) setDropImageIndex(null)
+                              }}
+                              onDrop={(event) => handleDropImage(event, index)}
+                              className={`group relative aspect-square cursor-grab overflow-hidden rounded-2xl bg-[#f3eee3] ring-2 transition active:cursor-grabbing ${dropImageIndex === index && draggedImageIndex !== index ? 'ring-[#b8893f]' : 'ring-[#ece5d8]'} ${draggedImageIndex === index ? 'opacity-50' : ''}`}
                             >
-                              <X size={14} />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
+                              <ImageWithFallback src={image} alt={`Product ${index + 1}`} className="pointer-events-none h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                              <span className="absolute left-1.5 top-1.5 flex h-7 items-center gap-1 rounded-md bg-[#241f18]/75 px-1.5 text-[#f6efe2] backdrop-blur">
+                                <GripVertical size={12} />
+                                {index === 0 && <span className="text-[9px] font-semibold uppercase tracking-wider text-[#e4c48a]">Cover</span>}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setForm((current) => ({ ...current, images: current.images.filter((_, imageIndex) => imageIndex !== index) }))}
+                                aria-label={`Remove image ${index + 1}`}
+                                className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white opacity-100 backdrop-blur transition hover:bg-rose-600 sm:opacity-0 sm:group-hover:opacity-100"
+                              >
+                                <X size={14} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </>
                     )}
                   </div>
 

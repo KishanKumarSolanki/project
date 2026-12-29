@@ -3,7 +3,7 @@ export const WISHLIST_STORAGE_KEY = 'sareeWishlist'
 export const ORDERS_STORAGE_KEY = 'ananyaOrders'
 export const SHIPPING_THRESHOLD = 1499
 export const SHIPPING_FEE = 199
-export const DISCOUNT_RATE = 0.12
+export const DISCOUNT_RATE = 0
 
 export const DELIVERY_OPTIONS = [
   { value: 'Standard Delivery', description: '4-6 business days' },

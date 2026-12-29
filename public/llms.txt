@@ -1,0 +1,13 @@
+# Dori Taaga
+
+> Dori Taaga is an Indian saree storefront for handwoven, artisan-crafted sarees.
+
+## Pages
+
+- [Homepage](https://doritaaga.vercel.app/)
+- [Saree Collections](https://doritaaga.vercel.app/shop)
+- [Contact and Customer Support](https://doritaaga.vercel.app/contact)
+- [Our Story](https://doritaaga.vercel.app/our-story)
+- [Shipping Policy](https://doritaaga.vercel.app/shipping-policy)
+- [Privacy Policy](https://doritaaga.vercel.app/privacy-policy)
+- [Terms and Conditions](https://doritaaga.vercel.app/terms)

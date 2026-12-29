@@ -1,4 +1,5 @@
-import { ChevronRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import WishlistProductCard from '../WishlistProductCard'
 
@@ -26,6 +27,65 @@ function ShopPageContent({
       : selectedCategory.replace(/ Sarees$/, '')
 
   const productCount = filteredProducts.length
+  const tabsRef = useRef(null)
+  const dragStateRef = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false })
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(false)
+
+  const updateScrollButtons = () => {
+    const el = tabsRef.current
+    if (!el) return
+    setCanScrollLeft(el.scrollLeft > 2)
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
+  }
+
+  useEffect(() => {
+    updateScrollButtons()
+    window.addEventListener('resize', updateScrollButtons)
+    return () => window.removeEventListener('resize', updateScrollButtons)
+  }, [shopTabs])
+
+  const scrollTabs = (direction) => {
+    const el = tabsRef.current
+    if (!el) return
+    el.scrollBy({ left: direction * 300, behavior: 'smooth' })
+  }
+
+  const handleMouseDown = (event) => {
+    const el = tabsRef.current
+    if (!el) return
+    dragStateRef.current = {
+      active: true,
+      startX: event.pageX,
+      startScrollLeft: el.scrollLeft,
+      moved: false,
+    }
+  }
+
+  const handleMouseMove = (event) => {
+    const state = dragStateRef.current
+    const el = tabsRef.current
+    if (!state.active || !el) return
+    const deltaX = event.pageX - state.startX
+    if (Math.abs(deltaX) > 6) {
+      state.moved = true
+    }
+    if (state.moved) {
+      el.scrollLeft = state.startScrollLeft - deltaX
+    }
+  }
+
+  const handleMouseUp = () => {
+    dragStateRef.current.active = false
+    window.setTimeout(() => {
+      dragStateRef.current.moved = false
+    }, 50)
+  }
+
+  const handleMouseLeave = () => {
+    dragStateRef.current.active = false
+    dragStateRef.current.moved = false
+  }
 
   return (
     <>
@@ -86,25 +146,66 @@ function ShopPageContent({
         </div>
 
         <div className="relative mt-4 border-b border-[#e5dcc8]">
-          <div className="mx-auto flex max-w-7xl snap-x gap-2.5 overflow-x-auto px-4 pb-4 sm:gap-3 sm:px-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {shopTabs.map((tab) => {
-              const isActive = activeTab === tab.name
-              return (
+          <div className="relative mx-auto max-w-7xl">
+            <div
+              ref={tabsRef}
+              onScroll={updateScrollButtons}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseLeave}
+              className={`flex select-none snap-x gap-2.5 overflow-x-auto px-4 pb-4 sm:gap-3 sm:px-7 md:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                canScrollLeft || canScrollRight ? 'md:cursor-grab md:active:cursor-grabbing' : ''
+              }`}
+            >
+              {shopTabs.map((tab) => {
+                const isActive = activeTab === tab.name
+                return (
+                  <button
+                    key={tab.name}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      if (dragStateRef.current.moved) return
+                      setSelectedCategory(tab.category)
+                    }}
+                    className={`shrink-0 snap-start rounded-full border px-5 py-2.5 text-sm transition-colors sm:px-6 sm:py-3 sm:text-base ${
+                      isActive
+                        ? 'border-[#b88a3e] bg-[#b88a3e] font-semibold text-[#2c1e19] shadow-sm'
+                        : 'border-[#ded5c3] bg-[#fffdf7] text-[#493b32] hover:border-[#b88a3e] hover:text-[#85642e]'
+                    }`}
+                  >
+                    {tab.name}
+                  </button>
+                )
+              })}
+            </div>
+
+            {canScrollLeft && (
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden items-center bg-gradient-to-r from-[#fffaf0] via-[#fffaf0]/90 to-transparent pb-4 pl-2 pr-6 md:flex">
                 <button
-                  key={tab.name}
                   type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setSelectedCategory(tab.category)}
-                  className={`shrink-0 snap-start rounded-full border px-5 py-2.5 text-sm transition-colors sm:px-6 sm:py-3 sm:text-base ${
-                    isActive
-                      ? 'border-[#b88a3e] bg-[#b88a3e] font-semibold text-[#2c1e19] shadow-sm'
-                      : 'border-[#ded5c3] bg-[#fffdf7] text-[#493b32] hover:border-[#b88a3e] hover:text-[#85642e]'
-                  }`}
+                  onClick={() => scrollTabs(-1)}
+                  aria-label="Scroll categories left"
+                  className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#d6cbb5] bg-[#fffdf7] text-[#2c1e19] shadow-md transition hover:scale-105 hover:border-[#b88a3e] hover:text-[#85642e]"
                 >
-                  {tab.name}
+                  <ChevronLeft size={18} />
                 </button>
-              )
-            })}
+              </div>
+            )}
+
+            {canScrollRight && (
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden items-center bg-gradient-to-l from-[#fffaf0] via-[#fffaf0]/90 to-transparent pb-4 pl-6 pr-2 md:flex">
+                <button
+                  type="button"
+                  onClick={() => scrollTabs(1)}
+                  aria-label="Scroll categories right"
+                  className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#d6cbb5] bg-[#fffdf7] text-[#2c1e19] shadow-md transition hover:scale-105 hover:border-[#b88a3e] hover:text-[#85642e]"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>

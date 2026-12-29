@@ -1,26 +1,40 @@
 {
-  "version": "1.0",
-  "name": "Dori Taaga",
-  "url": "https://doritaaga.vercel.app/",
-  "description": "Handwoven sarees and artisan-crafted drapes made by master weavers across India.",
-  "resources": [
+  "entries": [
     {
-      "type": "website",
+      "identifier": "urn:air:doritaaga.vercel.app:homepage",
+      "displayName": "Dori Taaga Homepage",
+      "type": "text/html",
       "url": "https://doritaaga.vercel.app/",
-      "name": "Dori Taaga homepage",
-      "description": "Discover handwoven sarees and artisan-crafted drapes."
+      "description": "Discover handwoven sarees and artisan-crafted drapes made by master weavers across India.",
+      "representativeQueries": [
+        "Show handwoven sarees",
+        "Find artisan-crafted sarees",
+        "Visit the Dori Taaga homepage"
+      ]
     },
     {
-      "type": "collection",
+      "identifier": "urn:air:doritaaga.vercel.app:shop",
+      "displayName": "Dori Taaga Saree Collections",
+      "type": "text/html",
       "url": "https://doritaaga.vercel.app/shop",
-      "name": "Saree collections",
-      "description": "Browse all sarees, new arrivals, and best sellers."
+      "description": "Browse sarees, new arrivals, and best sellers.",
+      "representativeQueries": [
+        "Browse saree collections",
+        "See new saree arrivals",
+        "Shop handwoven sarees"
+      ]
     },
     {
-      "type": "support",
+      "identifier": "urn:air:doritaaga.vercel.app:support",
+      "displayName": "Dori Taaga Customer Support",
+      "type": "text/html",
       "url": "https://doritaaga.vercel.app/contact",
-      "name": "Customer support",
-      "description": "Contact Dori Taaga for help with orders and products."
+      "description": "Contact Dori Taaga for help with orders and products.",
+      "representativeQueries": [
+        "Contact Dori Taaga",
+        "Get help with an order",
+        "Ask about a saree product"
+      ]
     }
   ]
 }
