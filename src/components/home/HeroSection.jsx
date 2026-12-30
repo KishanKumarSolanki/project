@@ -5,37 +5,49 @@ import { CharkhaMotif } from './CharkhaMotif'
 
 const HERO_SLIDES = [
   {
-    id: 'blush-linen',
-    image: '/images/DSC_0437.webp',
-    alt: 'Model draped in a blush pink floral handwoven saree',
-    eyebrow: 'ARTISAN HANDLOOM',
-    title: 'Blush Floral\nLinen Saree',
-    subtitle: 'Handpainted Motifs · Effortless Grace for Every Occasion',
-    ctaLabel: 'EXPLORE COLLECTION',
-    to: '/shop',
-    backdrop: 'from-[#2b1d19] via-[#221613] to-[#170f0d]',
+    id: 'emerald-banarasi',
+    image: '/images/hero-emerald-banarasi.jpg',
+    alt: 'Model draped in an emerald green and gold zari Banarasi silk saree',
+    eyebrow: 'HERITAGE ZARI WEAVE',
+    title: 'Emerald Gold\nBanarasi Silk',
+    subtitle: 'Regal Katan Zari · Crafted for Festive Grandeur',
+    ctaLabel: 'SHOP BANARASI',
+    to: '/shop?category=Banarasi',
+    backdrop: 'from-[#11241c] via-[#0e1b16] to-[#09120e]',
   },
   {
-    id: 'banarasi-duo-charcoal',
-    image: '/images/Screenshot_20261005_171121_Gallery.webp',
-    alt: 'Two women draped in charcoal and black gold-zari Banarasi silk sarees',
+    id: 'maroon-brocade',
+    image: '/images/hero-maroon-brocade.jpg',
+    alt: 'Model draped in a deep maroon floral brocade Banarasi silk saree',
+    eyebrow: 'FESTIVE & BRIDAL',
+    title: 'Crimson Floral\nZari Brocade',
+    subtitle: 'Meenakari Botanicals · Timeless Banarasi Craftsmanship',
+    ctaLabel: 'VIEW COLLECTION',
+    to: '/shop',
+    backdrop: 'from-[#2c1518] via-[#211012] to-[#150a0c]',
+  },
+  {
+    id: 'banarasi-duo',
+    image: '/images/hero-banarasi-duo.jpg',
+    alt: 'Two women draped in maroon and charcoal-black gold-woven Banarasi sarees',
     eyebrow: 'THE ETERNAL WEAVE',
     title: 'A Legacy of\nFloral & Zari',
-    subtitle: 'Banarasi Brocade · The Art of Timeless Weaving',
-    ctaLabel: 'DISCOVER COLLECTION',
-    to: '/shop?sort=new',
-    backdrop: 'from-[#281d18] via-[#1f1612] to-[#150f0c]',
+    subtitle: 'Crimson & Obsidian Silk · Two Masterpieces in Pure Weave',
+    ctaLabel: 'EXPLORE BANARASI',
+    to: '/shop',
+    backdrop: 'from-[#1c2220] via-[#151918] to-[#0f1111]',
   },
   {
-    id: 'banarasi-duo-maroon',
-    image: '/images/Screenshot_20261005_171127_Gallery.webp',
-    alt: 'Two women draped in maroon and black gold-woven Banarasi sarees',
-    eyebrow: 'FESTIVE & WEDDING',
-    title: 'Crimson & Gold\nHandloom',
-    subtitle: 'Heirloom Zari Drape · Crafted by Skilled Weavers',
-    ctaLabel: 'SHOP NOW',
-    to: '/shop',
-    backdrop: 'from-[#1a2422] via-[#161c1a] to-[#111514]',
+    id: 'matka-muslin-silk',
+    image: 'https://res.cloudinary.com/s5vbx3l6/image/upload/f_auto,q_auto:good,c_limit,w_1200/v1796017335/20250722_155012.jpg',
+    imagePosition: 'object-center',
+    alt: 'Matka Muslin Silk handwoven gold-buti sarees in ivory, black, cobalt, wine, and purple',
+    eyebrow: 'HANDLOOM WEAVE',
+    title: 'Matka Muslin\nSilk',
+    subtitle: 'Handwoven Gold Buti · Timeless Drape in Classic Shades',
+    ctaLabel: 'SHOP MATKA SILK',
+    to: '/shop?search=Matka',
+    backdrop: 'from-[#1a1d2b] via-[#141722] to-[#0e1018]',
   },
 ]
 
@@ -83,6 +95,7 @@ function HeroSection() {
   return (
     <section
       aria-label="Featured collections"
+      style={{ fontFamily: "'Cardo', Georgia, serif" }}
       className="relative w-full overflow-hidden bg-[#18110e]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -97,7 +110,7 @@ function HeroSection() {
         {HERO_SLIDES.map((slide, index) => (
           <div
             key={slide.id}
-            className={`relative h-[560px] w-full shrink-0 bg-gradient-to-br ${slide.backdrop} sm:h-[600px] md:h-[580px] lg:h-[630px]`}
+            className={`relative h-[490px] w-full shrink-0 bg-gradient-to-br ${slide.backdrop} sm:h-[560px] md:h-[580px] lg:h-[630px]`}
           >
             {/* Mobile: Full-bleed portrait image */}
             <img
@@ -106,7 +119,7 @@ function HeroSection() {
               loading={index === 0 ? 'eager' : 'lazy'}
               decoding="async"
               fetchPriority={index === 0 ? 'high' : 'low'}
-              className="h-full w-full object-cover object-top md:hidden"
+              className={`h-full w-full object-cover ${slide.imagePosition || 'object-top'} md:hidden`}
             />
             <div
               aria-hidden="true"
@@ -134,7 +147,7 @@ function HeroSection() {
                       loading={index === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       fetchPriority={index === 0 ? 'high' : 'low'}
-                      className="h-full w-full object-cover object-top transition-transform duration-1000 hover:scale-[1.03]"
+                      className={`h-full w-full object-cover ${slide.imagePosition || 'object-top'} transition-transform duration-1000 hover:scale-[1.03]`}
                     />
                     <div
                       aria-hidden="true"
@@ -151,10 +164,7 @@ function HeroSection() {
                   {slide.eyebrow}
                 </span>
 
-                <h1
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  className="mt-5 whitespace-pre-line text-5xl font-semibold leading-[1.08] tracking-tight text-white lg:text-6xl"
-                >
+                <h1 className="mt-5 whitespace-pre-line text-5xl font-bold leading-[1.08] tracking-tight text-white lg:text-6xl">
                   {slide.title}
                 </h1>
 
@@ -175,18 +185,15 @@ function HeroSection() {
             </div>
 
             {/* Mobile: Bottom-left text overlay with subtle Charkha accent */}
-            <CharkhaMotif className="pointer-events-none absolute right-[-50px] top-6 h-44 w-64 text-[#d9b676] opacity-[0.11] md:hidden" />
-            <div className="absolute inset-0 flex items-end justify-start px-6 pb-14 text-left md:hidden">
+            <CharkhaMotif className="pointer-events-none absolute bottom-10 right-[-36px] h-40 w-60 text-[#d9b676] opacity-[0.09] md:hidden" />
+            <div className="absolute inset-0 flex items-end justify-start px-6 pb-12 text-left md:hidden">
               <div className="max-w-sm">
                 <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d9b676]">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#d9b676]" />
                   {slide.eyebrow}
                 </p>
 
-                <h1
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  className="mt-2 whitespace-pre-line text-[36px] font-semibold leading-[1.08] tracking-tight text-white"
-                >
+                <h1 className="mt-2 whitespace-pre-line text-[36px] font-bold leading-[1.08] tracking-tight text-white">
                   {slide.title}
                 </h1>
 
