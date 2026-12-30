@@ -95,7 +95,6 @@ function HeroSection() {
   return (
     <section
       aria-label="Featured collections"
-      style={{ fontFamily: "'Cardo', Georgia, serif" }}
       className="relative w-full overflow-hidden bg-[#18110e]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -164,13 +163,13 @@ function HeroSection() {
                   {slide.eyebrow}
                 </span>
 
-                <h1 className="mt-5 whitespace-pre-line text-5xl font-bold leading-[1.08] tracking-tight text-white lg:text-6xl">
+                <h1 className="mt-5 whitespace-pre-line font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[58px]">
                   {slide.title}
                 </h1>
 
                 <div className="mt-5 h-[1.5px] w-20 bg-gradient-to-l from-[#d9b676] to-transparent" />
 
-                <p className="mt-4 max-w-md text-base leading-relaxed text-[#e6ddd2]/90 lg:text-lg">
+                <p className="mt-4 max-w-md font-[family-name:var(--font-editorial)] text-base leading-relaxed text-[#e6ddd2]/90 lg:text-xl">
                   {slide.subtitle}
                 </p>
 
@@ -193,13 +192,13 @@ function HeroSection() {
                   {slide.eyebrow}
                 </p>
 
-                <h1 className="mt-2 whitespace-pre-line text-[36px] font-bold leading-[1.08] tracking-tight text-white">
+                <h1 className="mt-2 whitespace-pre-line font-serif text-[32px] font-semibold leading-[1.1] tracking-tight text-white sm:text-[36px]">
                   {slide.title}
                 </h1>
 
                 <div className="mt-3.5 h-[1.5px] w-14 bg-[#d9b676]/85" />
 
-                <p className="mt-3 text-sm leading-relaxed text-white/90">
+                <p className="mt-3 font-[family-name:var(--font-editorial)] text-base leading-relaxed text-white/90">
                   {slide.subtitle}
                 </p>
 

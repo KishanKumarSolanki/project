@@ -76,7 +76,7 @@ function Footer() {
           <div className="col-span-full grid grid-cols-2 gap-5 sm:col-span-2 lg:col-span-4 lg:gap-10">
             {/* Shop links */}
             <div className="min-w-0">
-              <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#d9b676] sm:tracking-[0.2em]">
+              <h2 className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#d9b676] sm:tracking-[0.2em]">
                 Shop
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-[#c7bba9]">
@@ -95,7 +95,7 @@ function Footer() {
 
             {/* Customer Care links */}
             <div className="min-w-0">
-              <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-[#d9b676] sm:tracking-[0.2em]">
+              <h2 className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#d9b676] sm:tracking-[0.2em]">
                 Customer Care
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-[#c7bba9]">

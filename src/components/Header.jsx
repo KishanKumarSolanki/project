@@ -64,7 +64,7 @@ const accountLinks = [
 
 function SectionLabel({ children }) {
   return (
-    <h2 className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#81622f]">
+    <h2 className="mb-5 flex items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#81622f]">
       <span className="h-2 w-2 rotate-45 bg-[#b88a3e]" />
       {children}
     </h2>

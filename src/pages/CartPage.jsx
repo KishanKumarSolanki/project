@@ -47,7 +47,7 @@ function CartPage({ cart, subtotal, shipping, discount, updateQuantity, removeFr
                 <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h2 className="text-sm font-semibold leading-5 text-[#2c1e19] sm:text-base">
+                      <h2 className="font-sans text-sm font-semibold leading-5 text-[#2c1e19] sm:text-base">
                         {item.name}
                       </h2>
                       <p className="mt-1 text-xs text-[#817970] sm:text-sm">{item.variant}</p>
