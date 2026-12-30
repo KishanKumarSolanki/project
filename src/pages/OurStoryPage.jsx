@@ -3,55 +3,53 @@ import { Link } from 'react-router-dom'
 import { ui } from '../constants/store'
 
 const STATS = [
-  { value: '2008', label: 'Est. Year' },
-  { value: '5000+', label: 'Sarees Sold' },
-  { value: '12+', label: 'Master Weavers' },
+  { value: '2015', label: 'Founded in' },
+  { value: '500+', label: 'Artisans' },
+  { value: '20+', label: 'Craft Clusters' },
   { value: '100%', label: 'Handcrafted' },
+]
+
+const JOURNEY_PARAGRAPHS = [
+  'Coming from a defence background, discipline, punctuality, commitment and dedication have always been an integral part of my life.',
+  'Growing up in an environment where responsibilities were embraced with sincerity and every day was approached with purpose shaped my outlook towards life and eventually, my professional journey.',
+  "Over the years, travelling across different parts of India and experiencing diverse cultures gave me a deeper appreciation for our country's extraordinary textile heritage. I was particularly inspired by the elegance, grace, dignity and quiet confidence of women from the Armed Forces fraternity. Their ability to balance family, responsibilities and individuality left a lasting impression on me.",
+  "My interest and passion for Indian handlooms gradually grew into something much more meaningful. I began to see every weave as a beautiful expression of our heritage, every motif as a story, and every handcrafted creation as the result of someone's skill, patience and dedication.",
+  'This passion eventually gave birth to Doritaaga in 2015.',
+  "What started as a personal interest gradually evolved into a larger vision — to celebrate India's traditional handloom industry while creating opportunities for more women weavers and artisans. I strongly believe that women deserve opportunities to showcase their talent, preserve their traditional skills and become financially empowered through their craftsmanship.",
+  'For me, Doritaaga has never been just about sarees and suits. It is about connecting women with the beauty of Indian textiles, supporting the hands behind these creations and keeping our rich weaving traditions alive for generations to come.',
+  'The journey of balancing personal responsibilities while nurturing a dream of my own has taught me that consistency, perseverance and dedication can take you a long way. Every order, every customer interaction and every new collection is approached with the same sincerity and attention to detail that I have always believed in.',
+  'Today, Doritaaga stands as a reflection of this journey — a journey of passion, perseverance, tradition and purpose.',
 ]
 
 const VALUES = [
   {
-    title: 'Hand-Woven Heritage',
+    title: 'Celebrating Heritage',
     description:
-      'Every Doritaaga saree is woven by master artisans using techniques passed down through generations. No machines, no shortcuts — just hands, thread, and time.',
+      'Every weave is a living expression of Indian heritage, every motif a story, and every creation the result of patience and artistry.',
     Icon: Sparkles,
     iconBg: 'bg-[#f6efe0] text-[#85642e]',
   },
   {
-    title: 'Authentic Fabrics',
+    title: 'Empowering Women Artisans',
     description:
-      'We source directly from weavers in Varanasi, Kanchipuram, and Chanderi — ensuring every yarn is genuine and every zari is real gold or silver.',
-    Icon: Award,
-    iconBg: 'bg-[#eaf7f1] text-[#247b5c]',
-  },
-  {
-    title: 'Women-First',
-    description:
-      'Founded by women, for women. We believe every woman deserves to feel the quiet luxury of a saree that was made with patience and love.',
+      'Supporting women weavers and artisans with dignified opportunities to showcase their craft, preserve skills, and grow independently.',
     Icon: Heart,
     iconBg: 'bg-[#f5e8ea] text-[#b98791]',
   },
+  {
+    title: 'Discipline & Sincerity',
+    description:
+      'Rooted in defence-inspired values of commitment, punctuality, and care — reflected in every collection and customer experience.',
+    Icon: Award,
+    iconBg: 'bg-[#eaf7f1] text-[#247b5c]',
+  },
 ]
 
-const TEAM = [
-  {
-    initials: 'AS',
-    name: 'Anita Sharma',
-    role: 'Founder & Creative Director',
-    quote: '“A saree is not just a garment — it’s a story woven in silk.”',
-  },
-  {
-    initials: 'PV',
-    name: 'Priya Verma',
-    role: 'Head of Curation',
-    quote: '“We only pick what we would wear ourselves.”',
-  },
-  {
-    initials: 'KN',
-    name: 'Kavya Nair',
-    role: 'Artisan Relations',
-    quote: '“Every artisan we work with is a partner, not a vendor.”',
-  },
+const MANIFESTO_LINES = [
+  'It is about stories.',
+  'It is about strength.',
+  'It is about empowering women.',
+  'And it is about women who wear their culture with pride.',
 ]
 
 function OurStoryPage() {
@@ -59,21 +57,25 @@ function OurStoryPage() {
     <div className="bg-[#f8f5e9] text-[#2c1e19]">
       {/* 1. Hero Split */}
       <section className="border-b border-[#e2d9c5] bg-[#fffdf7]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-7 lg:grid-cols-12 lg:gap-10 lg:py-0">
-          <div className="py-4 lg:col-span-5 lg:py-16">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#85642e]">
-              Our Story
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-7 lg:grid-cols-12 lg:gap-10 lg:py-12">
+          <div className="py-2 lg:col-span-6 lg:py-6">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#85642e]">
+              <span className="h-2 w-2 rotate-45 bg-[#b88a3e]" aria-hidden="true" />
+              Doritaaga By Kirti · Since 2015
             </span>
             <h1
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              className="mt-3 text-4xl font-semibold leading-[1.08] tracking-tight text-[#2c1e19] sm:text-5xl lg:text-[54px]"
+              className="mt-3 text-3xl font-semibold leading-[1.12] tracking-tight text-[#2c1e19] sm:text-5xl"
             >
-              Woven with
-              <span className="block text-[#b98791]">love &amp; legacy</span>
+              A Journey Woven with{' '}
+              <span className="text-[#85642e]">Passion, Purpose &amp; Perseverance</span>
             </h1>
-            <p className="mt-5 max-w-md text-sm leading-7 text-[#5c5147] sm:text-base">
-              Doritaaga was born from a simple belief — that the world&apos;s most exquisite
-              handlooms should be accessible to every woman who appreciates craft.
+            <p className="mt-4 text-sm font-semibold tracking-wide text-[#85642e] sm:text-base">
+              Doritaaga By Kirti – Spreading Love for Handlooms Since 2015
+            </p>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#5c5147] sm:text-base">
+              Some journeys begin with a business idea, while others begin with a passion that
+              slowly transforms into a purpose. Doritaaga By Kirti is one such journey.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
@@ -93,27 +95,32 @@ function OurStoryPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:col-span-7 lg:py-6">
-            <div className="row-span-2 aspect-[3/4] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] lg:h-[480px] lg:w-full lg:aspect-auto">
+          <div className="grid grid-cols-12 gap-3 lg:col-span-6">
+            <div className="col-span-7 aspect-[3/4] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] shadow-sm">
               <img
-                src="/images/DSC_0437.webp"
-                alt="Handcrafted floral linen saree"
+                src="/images/our-story-founder-kirti.jpg"
+                alt="Kirti, founder of Doritaaga By Kirti, wearing a black and gold Banarasi handloom saree"
+                decoding="async"
                 className="h-full w-full object-cover object-top"
               />
             </div>
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] lg:h-[234px] lg:w-full lg:aspect-auto">
-              <img
-                src="/images/Screenshot_20261005_171121_Gallery.webp"
-                alt="Two women draped in Banarasi zari sarees"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] lg:h-[234px] lg:w-full lg:aspect-auto">
-              <img
-                src="/images/DSC_0448.webp"
-                alt="Ivory floral handloom saree drape"
-                className="h-full w-full object-cover object-top"
-              />
+            <div className="col-span-5 flex flex-col gap-3">
+              <div className="flex-1 overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] shadow-sm">
+                <img
+                  src="/images/our-story-weavers.jpg"
+                  alt="Women artisans weaving a crimson and gold zari saree on a traditional handloom"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <div className="flex-1 overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] shadow-sm">
+                <img
+                  src="/images/hero-emerald-banarasi.jpg"
+                  alt="Handcrafted emerald and gold Banarasi zari saree"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -135,53 +142,67 @@ function OurStoryPage() {
         </div>
       </section>
 
-      {/* 3. The Beginning */}
+      {/* 3. The Story & Weavers Showcase */}
       <section className="bg-[#f8f5e9] px-4 py-14 sm:px-7 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="relative lg:col-span-5">
-            <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] shadow-sm">
-              <img
-                src="/images/Screenshot_20261005_171127_Gallery.webp"
-                alt="Master woven Banarasi silk sarees"
-                className="h-full w-full object-cover object-top"
-              />
+        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5">
+            <div className="relative overflow-hidden rounded-2xl border border-[#e2d9c5] bg-[#efe8d8] shadow-sm">
+              <div className="aspect-[16/10] overflow-hidden">
+                <img
+                  src="/images/our-story-weavers.jpg"
+                  alt="Women handloom weavers working together at the loom"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <div className="border-t border-[#e2d9c5] bg-[#fffdf7] px-5 py-4">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#85642e]">
+                  Est. 2015
+                </span>
+                <p className="mt-1 font-serif text-lg font-semibold text-[#2c1e19]">
+                  Supporting Women Weavers &amp; Handloom Heritage
+                </p>
+              </div>
             </div>
-            <div className="absolute -bottom-4 right-3 rounded-xl border border-[#e2d9c5] bg-[#fffdf7] px-5 py-3.5 shadow-md sm:-right-4">
-              <span className="block text-[9px] font-bold uppercase tracking-[0.2em] text-[#85642e]">
-                Est.
+
+            <div className="rounded-2xl border border-[#e2d9c5] bg-[#fffdf7] p-6 shadow-xs">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#85642e]">
+                Founder&apos;s Note
               </span>
-              <strong className="mt-0.5 block font-serif text-2xl font-semibold text-[#2c1e19]">
-                2008
-              </strong>
-              <span className="block text-[11px] text-[#71645b]">Weaving dreams since</span>
+              <p className="mt-2 font-serif text-xl font-semibold text-[#2c1e19]">
+                Doritaaga By Kirti
+              </p>
+              <p className="mt-2 text-xs leading-6 text-[#5c5147] sm:text-sm">
+                Inspired by the discipline of a defence upbringing and the grace of women from the
+                Armed Forces fraternity — built to keep India&apos;s weaving traditions alive.
+              </p>
             </div>
           </div>
 
           <div className="lg:col-span-7">
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#85642e]">
-              The Beginning
+              The Journey
             </span>
             <h2
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               className="mt-2.5 text-3xl font-semibold leading-tight text-[#2c1e19] sm:text-4xl"
             >
-              From a small workshop to a beloved brand
+              From a personal passion to a meaningful purpose
             </h2>
-            <div className="mt-5 space-y-4 text-sm leading-7 text-[#5c5147] sm:text-base">
-              <p>
-                Doritaaga began in 2008 when our founder Anita stumbled upon a weaver&apos;s colony
-                in Varanasi whose master craftsmen were struggling to find buyers for their
-                extraordinary work.
-              </p>
-              <p>
-                She brought their creations to women in Delhi and Mumbai — and the response was
-                overwhelming. Word spread, a website was built, and what started as a passion
-                project became a movement.
-              </p>
-              <p>
-                Today, Doritaaga works with over 12 master weavers across India, helping sustain
-                ancient crafts while bringing their beauty to modern women everywhere.
-              </p>
+            <div className="mt-6 space-y-4 text-sm leading-7 text-[#5c5147] sm:text-base sm:leading-8">
+              {JOURNEY_PARAGRAPHS.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className={
+                    paragraph === 'This passion eventually gave birth to Doritaaga in 2015.'
+                      ? 'border-l-2 border-[#b88a3e] pl-4 font-serif text-lg font-semibold text-[#2c1e19] sm:text-xl'
+                      : undefined
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </div>
         </div>
@@ -216,36 +237,34 @@ function OurStoryPage() {
         </div>
       </section>
 
-      {/* 5. Behind the Drape */}
+      {/* 5. Closing Manifesto */}
       <section className="bg-[#fffdf7] px-4 py-14 sm:px-7 sm:py-20">
-        <div className="mx-auto max-w-5xl text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#85642e]">
-            The People
+            Our Belief
           </span>
           <h2
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            className="mt-2 text-3xl font-semibold text-[#2c1e19] sm:text-4xl"
+            className="mt-3 text-2xl font-semibold text-[#2c1e19] sm:text-4xl"
           >
-            Behind the Drape
+            Because this journey is not just about sarees…
           </h2>
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-3">
-            {TEAM.map((member) => (
-              <div key={member.name} className="flex flex-col items-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#e2d9c5] bg-[#f3ead8] font-serif text-base font-semibold text-[#85642e]">
-                  {member.initials}
-                </span>
-                <h3 className="mt-4 text-sm font-semibold text-[#2c1e19] sm:text-base">
-                  {member.name}
-                </h3>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#85642e]">
-                  {member.role}
-                </p>
-                <p className="mt-2.5 max-w-xs text-xs italic leading-5 text-[#71645b]">
-                  {member.quote}
-                </p>
-              </div>
+          <div className="mt-8 space-y-2.5 text-base font-medium text-[#493b32] sm:text-lg">
+            {MANIFESTO_LINES.map((line) => (
+              <p key={line}>{line}</p>
             ))}
+          </div>
+
+          <div className="mx-auto mt-8 h-px w-20 bg-[#d4b06b]" />
+
+          <div className="mt-6">
+            <p className="font-serif text-xl font-semibold text-[#2c1e19] sm:text-2xl">
+              Doritaaga By Kirti
+            </p>
+            <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#85642e] sm:text-sm">
+              Celebrating Heritage. Empowering Women. Spreading Love for Handlooms.
+            </p>
           </div>
         </div>
       </section>
