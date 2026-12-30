@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, Check, Mail, ShieldCheck, Sparkles, Truck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import BrandMark from './BrandMark'
+import { CharkhaMotif } from './home/CharkhaMotif'
 
 const SHOP_LINKS = [
   { label: 'All sarees', to: '/shop' },
@@ -46,6 +47,7 @@ function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(184,138,62,0.14)_0%,transparent_70%)]"
       />
+      <CharkhaMotif className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[420px] -translate-x-1/2 -translate-y-1/2 text-[#d9b676] opacity-[0.07] sm:h-[340px] sm:w-[540px]" />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Main 12-column grid */}
