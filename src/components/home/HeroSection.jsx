@@ -5,17 +5,6 @@ import { CharkhaMotif } from './CharkhaMotif'
 
 const HERO_SLIDES = [
   {
-    id: 'cream-lotus',
-    image: '/images/hero-cream-lotus.jpg',
-    alt: 'Model draped in a cream silk saree with olive green zari border and pink lotus motif',
-    eyebrow: 'ARTISAN HANDLOOM',
-    title: 'Ivory Lotus\nSilk Drape',
-    subtitle: 'Olive Zari Border · Handwoven Grace with Lotus Motifs',
-    ctaLabel: 'EXPLORE COLLECTION',
-    to: '/shop',
-    backdrop: 'from-[#24261a] via-[#1b1c14] to-[#12130e]',
-  },
-  {
     id: 'emerald-banarasi',
     image: '/images/hero-emerald-banarasi.jpg',
     alt: 'Model draped in an emerald green and gold zari Banarasi silk saree',
@@ -25,17 +14,6 @@ const HERO_SLIDES = [
     ctaLabel: 'SHOP BANARASI',
     to: '/shop?category=Banarasi',
     backdrop: 'from-[#11241c] via-[#0e1b16] to-[#09120e]',
-  },
-  {
-    id: 'rainbow-weave',
-    image: '/images/hero-rainbow-weave.jpg',
-    alt: 'Model draped in a multicolour striped handloom saree with rose zari pallu',
-    eyebrow: 'SIGNATURE EDITION',
-    title: 'Prism Hues\nHandloom Drape',
-    subtitle: 'Multi-Tone Stripes · Rose Zari Pallu for Effortless Charm',
-    ctaLabel: 'DISCOVER WEAVES',
-    to: '/shop?sort=new',
-    backdrop: 'from-[#2a1a22] via-[#1e141a] to-[#140e12]',
   },
   {
     id: 'maroon-brocade',
@@ -60,26 +38,15 @@ const HERO_SLIDES = [
     backdrop: 'from-[#1c2220] via-[#151918] to-[#0f1111]',
   },
   {
-    id: 'magenta-linen',
-    image: '/images/hero-magenta-linen.jpg',
-    alt: 'Model draped in a rani pink handwoven linen saree with silver zari border',
-    eyebrow: 'HANDWOVEN LINEN',
-    title: 'Rani Pink\nSilver Zari',
-    subtitle: 'Breathable Pure Linen · Delicate Butti & Woven Pallu',
-    ctaLabel: 'SHOP NOW',
-    to: '/shop',
-    backdrop: 'from-[#2e1420] via-[#220f18] to-[#160a10]',
-  },
-  {
-    id: 'zari-buti-stack',
+    id: 'matka-muslin-silk',
     image: 'https://res.cloudinary.com/s5vbx3l6/image/upload/f_auto,q_auto:good,c_limit,w_1200/v1796017335/20250722_155012.jpg',
     imagePosition: 'object-center',
-    alt: 'Curated stack of woven gold-buti silk sarees in ivory, black, cobalt, maroon, and purple',
-    eyebrow: 'CURATED PALETTE',
-    title: 'Jewel Tones\nin Pure Buti',
-    subtitle: 'Ivory, Cobalt, Wine & Emerald Shades Woven with Fine Zari',
-    ctaLabel: 'BROWSE SHADES',
-    to: '/shop',
+    alt: 'Matka Muslin Silk handwoven gold-buti sarees in ivory, black, cobalt, wine, and purple',
+    eyebrow: 'HANDLOOM WEAVE',
+    title: 'Matka Muslin\nSilk',
+    subtitle: 'Handwoven Gold Buti · Timeless Drape in Classic Shades',
+    ctaLabel: 'SHOP MATKA SILK',
+    to: '/shop?search=Matka',
     backdrop: 'from-[#1a1d2b] via-[#141722] to-[#0e1018]',
   },
 ]
@@ -143,7 +110,7 @@ function HeroSection() {
         {HERO_SLIDES.map((slide, index) => (
           <div
             key={slide.id}
-            className={`relative h-[560px] w-full shrink-0 bg-gradient-to-br ${slide.backdrop} sm:h-[600px] md:h-[580px] lg:h-[630px]`}
+            className={`relative h-[490px] w-full shrink-0 bg-gradient-to-br ${slide.backdrop} sm:h-[560px] md:h-[580px] lg:h-[630px]`}
           >
             {/* Mobile: Full-bleed portrait image */}
             <img
@@ -218,8 +185,8 @@ function HeroSection() {
             </div>
 
             {/* Mobile: Bottom-left text overlay with subtle Charkha accent */}
-            <CharkhaMotif className="pointer-events-none absolute right-[-50px] top-6 h-44 w-64 text-[#d9b676] opacity-[0.11] md:hidden" />
-            <div className="absolute inset-0 flex items-end justify-start px-6 pb-14 text-left md:hidden">
+            <CharkhaMotif className="pointer-events-none absolute bottom-10 right-[-36px] h-40 w-60 text-[#d9b676] opacity-[0.09] md:hidden" />
+            <div className="absolute inset-0 flex items-end justify-start px-6 pb-12 text-left md:hidden">
               <div className="max-w-sm">
                 <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d9b676]">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#d9b676]" />
