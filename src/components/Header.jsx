@@ -142,7 +142,7 @@ function Header({ cartCount, wishlist }) {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-[#e2d9c5] bg-[#f8f5e9]/98 shadow-[0_8px_30px_-18px_rgba(44,30,25,0.22)]">
+      <header className="sticky top-0 z-40 border-b border-[#e2d9c5] bg-[#f8f5e9] shadow-[0_8px_30px_-18px_rgba(44,30,25,0.22)]">
         <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-2.5 px-3 sm:h-[94px] sm:gap-5 sm:px-7">
           {/* Left: logo and desktop main nav */}
           <div className="flex shrink-0 items-center gap-3 lg:gap-7">
@@ -155,20 +155,7 @@ function Header({ cartCount, wishlist }) {
             </nav>
           </div>
 
-          {/* Center: brand name on mobile, search bar on tablet + desktop */}
-          <Link
-            to="/"
-            className="flex min-w-0 flex-1 items-center justify-center md:hidden"
-            aria-label="Dori Taaga home"
-          >
-            <span
-              style={{ fontFamily: "'Great Vibes', cursive" }}
-              className="whitespace-nowrap pt-0.5 text-[31px] font-normal leading-none tracking-normal text-[#2c1e19]"
-            >
-              Dori Taaga
-            </span>
-          </Link>
-
+          {/* Center: search bar on tablet + desktop */}
           <div className="hidden min-w-0 flex-1 justify-center md:flex">
             <div className="w-full max-w-md">{searchForm}</div>
           </div>

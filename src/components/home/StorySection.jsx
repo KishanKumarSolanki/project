@@ -82,8 +82,8 @@ function StorySection() {
               className="group relative h-[260px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-[0_16px_40px_-18px_rgba(44,30,25,0.4)] sm:h-[340px]"
             >
               <img
-                src="/images/DSC_0437.webp"
-                alt="Handwoven work sarees collection"
+                src="/images/hero-emerald-banarasi.jpg"
+                alt="Emerald green and gold zari handwoven Banarasi work saree"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
@@ -106,11 +106,11 @@ function StorySection() {
 
             <div className="group relative h-[145px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[180px]">
               <img
-                src="/images/DSC_0448.webp"
-                alt="Floral handloom saree drape"
+                src="/images/hero-banarasi-duo.jpg"
+                alt="Two women draped in maroon and charcoal Banarasi silk sarees"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover object-[50%_18%] transition duration-700 group-hover:scale-105"
               />
             </div>
           </div>
@@ -119,18 +119,18 @@ function StorySection() {
           <div className="flex flex-col gap-3.5 sm:gap-4">
             <div className="group relative h-[135px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[168px]">
               <img
-                src="/images/DSC_0453.webp"
-                alt="Ivory rose handwoven silk linen saree"
+                src="/images/hero-cream-lotus.jpg"
+                alt="Cream silk handwoven saree with olive zari border"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover object-[50%_15%] transition duration-700 group-hover:scale-105"
               />
             </div>
 
             <div className="group relative h-[135px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[168px]">
               <img
-                src="/images/DSC_0639.webp"
-                alt="Aqua mint artisan handloom saree"
+                src="/images/hero-magenta-linen.jpg"
+                alt="Rani pink silver zari handloom linen saree"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
@@ -139,8 +139,8 @@ function StorySection() {
 
             <div className="group relative h-[120px] overflow-hidden rounded-2xl border border-[#d6c9ae] bg-[#2c1e19] shadow-sm sm:h-[168px]">
               <img
-                src="/images/Screenshot_20261005_171115_Gallery.webp"
-                alt="Traditional handloom weave detail"
+                src="https://res.cloudinary.com/s5vbx3l6/image/upload/f_auto,q_auto:good,c_limit,w_1200/v1796017335/20250722_155012.jpg"
+                alt="Traditional handloom gold buti silk weave palette"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
