@@ -182,7 +182,7 @@ function CategorySection({ categories }) {
             <Link
               key={`${category.id || category.name}-${index}`}
               to={`/shop?category=${encodeURIComponent(category.name)}`}
-              className="group relative h-[300px] w-[76vw] max-w-[320px] shrink-0 overflow-hidden rounded-[26px] border border-[#dfd4bf] bg-[#513c34] shadow-[0_14px_34px_-16px_rgba(44,30,25,0.28)] transition duration-500 hover:-translate-y-1 hover:border-[#b88a3e] sm:h-[340px] sm:w-[320px] lg:w-[380px]"
+              className="group relative h-[300px] w-[76vw] max-w-[320px] shrink-0 overflow-hidden rounded-lg border border-[#dfd4bf] bg-[#513c34] shadow-[0_14px_34px_-16px_rgba(44,30,25,0.28)] transition duration-500 hover:-translate-y-1 hover:border-[#b88a3e] sm:h-[340px] sm:w-[320px] lg:w-[380px]"
             >
               <ImageWithFallback
                 src={category.image}
@@ -190,7 +190,7 @@ function CategorySection({ categories }) {
                 className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1f1511]/90 via-[#1f1511]/20 to-transparent" />
-              <div className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-white/15 transition duration-500 group-hover:border-[#d9b676]/45" />
+              <div className="pointer-events-none absolute inset-2.5 rounded-[5px] border border-white/15 transition duration-500 group-hover:border-[#d9b676]/45" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
                 <span
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}

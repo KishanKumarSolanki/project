@@ -143,10 +143,10 @@ function Header({ cartCount, wishlist }) {
       </div>
 
       <header className="sticky top-0 z-40 border-b border-[#e2d9c5] bg-[#f8f5e9] shadow-[0_8px_30px_-18px_rgba(44,30,25,0.22)]">
-        <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-2.5 px-3 sm:h-[94px] sm:gap-5 sm:px-7">
+        <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-2.5 px-3 sm:h-[78px] sm:gap-5 sm:px-7">
           {/* Left: logo and desktop main nav */}
           <div className="flex shrink-0 items-center gap-3 lg:gap-7">
-            <BrandMark hideTextOnMobile />
+            <BrandMark />
 
             <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
               <NavLink className={desktopNavLink} to="/">Home</NavLink>

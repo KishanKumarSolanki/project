@@ -5,17 +5,6 @@ import { CharkhaMotif } from './CharkhaMotif'
 
 const HERO_SLIDES = [
   {
-    id: 'emerald-banarasi',
-    image: '/images/hero-emerald-banarasi.jpg',
-    alt: 'Model draped in an emerald green and gold zari Banarasi silk saree',
-    eyebrow: 'HERITAGE ZARI WEAVE',
-    title: 'Emerald Gold\nBanarasi Silk',
-    subtitle: 'Regal Katan Zari · Crafted for Festive Grandeur',
-    ctaLabel: 'SHOP BANARASI',
-    to: '/shop?category=Banarasi',
-    backdrop: 'from-[#11241c] via-[#0e1b16] to-[#09120e]',
-  },
-  {
     id: 'maroon-brocade',
     image: '/images/hero-maroon-brocade.jpg',
     alt: 'Model draped in a deep maroon floral brocade Banarasi silk saree',
