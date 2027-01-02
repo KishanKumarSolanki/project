@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CharkhaMotif } from './CharkhaMotif'
 
@@ -84,6 +84,7 @@ function HeroSection() {
   return (
     <section
       aria-label="Featured collections"
+      style={{ fontFamily: "'Cardo', Georgia, serif" }}
       className="relative w-full overflow-hidden bg-[#18110e]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -100,7 +101,7 @@ function HeroSection() {
             key={slide.id}
             className={`relative h-[490px] w-full shrink-0 bg-gradient-to-br ${slide.backdrop} sm:h-[560px] md:h-[580px] lg:h-[630px]`}
           >
-            {/* Mobile: Full-bleed portrait image */}
+            {/* Mobile: Edge-to-edge couture portrait with centered Tilfi-inspired typography */}
             <img
               src={slide.image}
               alt={slide.alt}
@@ -111,92 +112,82 @@ function HeroSection() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10 md:hidden"
+              className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 md:hidden"
             />
 
-            {/* Desktop: Framed editorial layout so portrait saree images show completely & cleanly */}
-            <div className="relative mx-auto hidden h-full max-w-7xl items-center justify-between gap-10 px-10 md:flex lg:px-16">
-              {/* Subtle warm ambient glow behind image */}
+            {/* Desktop: Gallery portrait frame + editorial typography + Charkha watermark */}
+            <div className="relative mx-auto hidden h-full max-w-7xl items-center justify-between gap-12 px-10 md:flex lg:px-16">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-16 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(196,154,85,0.22)_0%,transparent_70%)]"
+                className="pointer-events-none absolute left-16 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(196,154,85,0.18)_0%,transparent_70%)]"
               />
 
-              {/* Heritage Charkha watermark behind editorial copy */}
-              <CharkhaMotif className="pointer-events-none absolute -right-8 top-1/2 h-[390px] w-[580px] -translate-y-1/2 text-[#d9b676] opacity-[0.08]" />
+              <CharkhaMotif className="pointer-events-none absolute -right-8 top-1/2 h-[390px] w-[580px] -translate-y-1/2 text-[#d9b676] opacity-[0.075]" />
 
-              {/* Left: Cleanly framed portrait saree image */}
-              <div className="relative flex h-full w-[48%] items-center justify-center py-7 lg:w-[46%]">
-                <div className="relative h-full max-h-[540px] w-full max-w-[400px] overflow-hidden rounded-[22px] border border-[#d9b676]/35 bg-black/25 p-1.5 shadow-[0_28px_70px_rgba(0,0,0,0.6)]">
-                  <div className="relative h-full w-full overflow-hidden rounded-2xl">
-                    <img
-                      src={slide.image}
-                      alt={slide.alt}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      fetchPriority={index === 0 ? 'high' : 'low'}
-                      className={`h-full w-full object-cover ${slide.imagePosition || 'object-top'} transition-transform duration-1000 hover:scale-[1.03]`}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
-                    />
-                  </div>
+              {/* Left: Crisp sharp-edged couture portrait */}
+              <div className="relative flex h-full w-[46%] items-center justify-center py-7">
+                <div className="relative h-full max-h-[540px] w-full max-w-[395px] overflow-hidden rounded-[4px] border border-[#d9b676]/30 bg-black/30 shadow-[0_28px_70px_rgba(0,0,0,0.6)]">
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={index === 0 ? 'high' : 'low'}
+                    className={`h-full w-full object-cover ${slide.imagePosition || 'object-top'} transition-transform duration-1000 hover:scale-[1.03]`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+                  />
                 </div>
               </div>
 
-              {/* Right: Editorial typography & CTA */}
-              <div className="relative z-10 flex w-[50%] flex-col items-end text-right lg:w-[48%]">
-                <span className="inline-flex items-center gap-2.5 rounded-full border border-[#d9b676]/30 bg-black/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#d9b676] backdrop-blur-xs">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#d9b676]" />
+              {/* Right: Understated editorial Cardo typography & translucent ivory CTA */}
+              <div className="relative z-10 flex w-[50%] flex-col items-center text-center lg:w-[48%]">
+                <span className="inline-flex items-center gap-3 text-[11px] font-normal uppercase tracking-[0.32em] text-[#d9b676]">
+                  <span aria-hidden="true" className="h-px w-6 bg-[#d9b676]/60" />
                   {slide.eyebrow}
+                  <span aria-hidden="true" className="h-px w-6 bg-[#d9b676]/60" />
                 </span>
 
-                <h1 className="mt-5 whitespace-pre-line font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[58px]">
+                <h1 className="mt-5 whitespace-pre-line text-5xl font-normal leading-[1.08] tracking-tight text-white lg:text-[62px]">
                   {slide.title}
                 </h1>
 
-                <div className="mt-5 h-[1.5px] w-20 bg-gradient-to-l from-[#d9b676] to-transparent" />
-
-                <p className="mt-4 max-w-md font-[family-name:var(--font-editorial)] text-base leading-relaxed text-[#e6ddd2]/90 lg:text-xl">
+                <p className="mt-4 max-w-md text-base leading-relaxed text-[#ece4d8]/90 lg:text-lg">
                   {slide.subtitle}
                 </p>
 
                 <Link
                   to={slide.to}
-                  className="group mt-8 inline-flex items-center justify-center gap-2.5 rounded-full border border-[#d9b676]/85 bg-[#d9b676]/15 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#f7efe4] shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition duration-300 hover:border-[#d9b676] hover:bg-[#d9b676] hover:text-[#1b130f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d9b676]"
+                  className="group mt-8 inline-flex items-center justify-center rounded-[2px] bg-[#fffdf9]/90 px-12 py-3.5 text-xs font-semibold uppercase tracking-[0.26em] text-[#1f1712] shadow-lg backdrop-blur-xs transition duration-300 hover:bg-[#d9b676] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d9b676]"
                 >
                   <span>{slide.ctaLabel}</span>
-                  <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
 
-            {/* Mobile: Bottom-left text overlay with subtle Charkha accent */}
-            <CharkhaMotif className="pointer-events-none absolute bottom-10 right-[-36px] h-40 w-60 text-[#d9b676] opacity-[0.09] md:hidden" />
-            <div className="absolute inset-0 flex items-end justify-start px-6 pb-12 text-left md:hidden">
-              <div className="max-w-sm">
-                <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d9b676]">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#d9b676]" />
+            {/* Mobile: Centered luxury typography & signature frosted ivory Discover bar */}
+            <CharkhaMotif className="pointer-events-none absolute bottom-12 right-[-36px] h-40 w-60 text-[#d9b676] opacity-[0.075] md:hidden" />
+            <div className="absolute inset-0 flex items-end justify-center px-6 pb-12 text-center md:hidden">
+              <div className="w-full max-w-xs">
+                <p className="text-[10px] font-normal uppercase tracking-[0.28em] text-[#e5cca0]">
                   {slide.eyebrow}
                 </p>
 
-                <h1 className="mt-2 whitespace-pre-line font-serif text-[32px] font-semibold leading-[1.1] tracking-tight text-white sm:text-[36px]">
+                <h1 className="mt-2 whitespace-pre-line text-[36px] font-normal leading-[1.08] tracking-tight text-white">
                   {slide.title}
                 </h1>
 
-                <div className="mt-3.5 h-[1.5px] w-14 bg-[#d9b676]/85" />
-
-                <p className="mt-3 font-[family-name:var(--font-editorial)] text-base leading-relaxed text-white/90">
+                <p className="mt-2.5 text-sm leading-relaxed text-white/90">
                   {slide.subtitle}
                 </p>
 
                 <Link
                   to={slide.to}
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-[#d9b676]/85 bg-black/40 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-xs transition hover:bg-[#d9b676] hover:text-[#1b130f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d9b676]"
+                  className="mt-5 inline-flex w-full max-w-[250px] items-center justify-center rounded-[2px] bg-[#fffdf9]/88 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#1f1712] shadow-md backdrop-blur-xs transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d9b676]"
                 >
-                  <span>{slide.ctaLabel}</span>
-                  <ArrowRight size={14} />
+                  {slide.ctaLabel}
                 </Link>
               </div>
             </div>
@@ -204,27 +195,27 @@ function HeroSection() {
         ))}
       </div>
 
-      {/* Desktop prev/next controls */}
+      {/* Desktop subtle prev/next chevrons */}
       <button
         type="button"
         onClick={() => setActiveIndex((current) => (current - 1 + totalSlides) % totalSlides)}
         aria-label="Previous hero slide"
-        className="absolute left-4 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#d9b676]/35 bg-black/30 text-[#f7efe4] backdrop-blur-xs transition hover:border-[#d9b676] hover:bg-[#d9b676] hover:text-[#1b130f] md:flex"
+        className="absolute left-4 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/25 text-white/90 backdrop-blur-xs transition hover:border-[#d9b676] hover:bg-[#fffdf9] hover:text-[#1f1712] md:flex"
       >
-        <ChevronLeft size={19} />
+        <ChevronLeft size={18} />
       </button>
       <button
         type="button"
         onClick={() => setActiveIndex((current) => (current + 1) % totalSlides)}
         aria-label="Next hero slide"
-        className="absolute right-4 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#d9b676]/35 bg-black/30 text-[#f7efe4] backdrop-blur-xs transition hover:border-[#d9b676] hover:bg-[#d9b676] hover:text-[#1b130f] md:flex"
+        className="absolute right-4 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/25 text-white/90 backdrop-blur-xs transition hover:border-[#d9b676] hover:bg-[#fffdf9] hover:text-[#1f1712] md:flex"
       >
-        <ChevronRight size={19} />
+        <ChevronRight size={18} />
       </button>
 
-      {/* Bottom Pagination Indicators */}
+      {/* Bottom Minimalist Dots */}
       <div
-        className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5"
+        className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2"
         role="tablist"
         aria-label="Slide pagination"
       >
@@ -238,8 +229,8 @@ function HeroSection() {
               aria-selected={isActive}
               aria-label={`Go to slide ${index + 1}`}
               onClick={() => setActiveIndex(index)}
-              className={`h-[3px] rounded-full transition-all duration-300 ${
-                isActive ? 'w-9 bg-[#d9b676]' : 'w-4 bg-white/40 hover:bg-white/75'
+              className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                isActive ? 'scale-110 bg-[#fffdf9]' : 'bg-white/40 hover:bg-white/75'
               }`}
             />
           )

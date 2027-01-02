@@ -65,7 +65,7 @@ function TestimonialsSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#fffdf7] px-4 py-14 sm:px-7 sm:py-22"
+      className="relative overflow-hidden bg-[#fffdf9] px-4 py-14 sm:px-7 sm:py-22"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
@@ -74,56 +74,57 @@ function TestimonialsSection() {
       <CharkhaMotif className="pointer-events-none absolute -right-12 bottom-6 h-[250px] w-[380px] text-[#b88a3e] opacity-[0.045]" />
       <div className="relative mx-auto max-w-7xl">
         <div className="text-center sm:text-left">
-          <span className="mb-4 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#81622f] sm:justify-start">
-            <span className="h-2.5 w-2.5 rotate-45 bg-[#b88a3e]" />
-            What our customers say
+          <span className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#85642e] sm:text-xs">
+            Client Stories
           </span>
           <h2
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            className="text-[36px] font-semibold leading-tight tracking-tight text-[#2c1e19] sm:text-5xl"
+            className="text-[32px] font-medium leading-tight tracking-tight text-[#2c1e19] sm:text-[44px]"
           >
             Voices of <span className="text-[#85642e]">Elegance</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-[#71645b] sm:mx-0 sm:text-lg sm:leading-8">
-            Real stories from women who wear our sarees to their most cherished moments
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-7 text-[#71645b] sm:mx-0 sm:text-base">
+            Words from women who draped Dori Taaga weaves for their cherished celebrations
           </p>
         </div>
 
         <div
           ref={scrollRef}
-          className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none] sm:mt-12 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+          className="-mx-4 mt-9 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none] sm:mt-12 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
         >
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-[24px] border border-[#e2d9c5] border-t-2 border-t-[#d4a95a] bg-[#faf7ed] p-6 shadow-[0_12px_30px_rgba(44,30,25,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(44,30,25,0.1)] sm:p-7 md:w-auto md:max-w-none"
+              className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-[4px] border border-[#e6decb] border-t-2 border-t-[#cfb073] bg-[#faf6ec]/70 p-6 shadow-xs transition duration-300 hover:border-[#c9ab70] hover:shadow-[0_14px_34px_-18px_rgba(44,30,25,0.2)] sm:p-7 md:w-auto md:max-w-none"
             >
               <div>
-                <span className="block h-7 text-4xl leading-none text-[#e5dcc9]">“</span>
                 <div
-                  className="mt-2 flex gap-1 text-[#b88a3e]"
+                  className="flex gap-1 text-[#c8963e]"
                   role="img"
                   aria-label="5 out of 5 stars"
                 >
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={18} fill="currentColor" />
+                    <Star key={star} size={15} fill="currentColor" />
                   ))}
                 </div>
-                <blockquote className="mt-4 text-base italic leading-7 text-[#71645b] sm:text-[17px] sm:leading-8">
+                <blockquote
+                  style={{ fontFamily: "'Cardo', Georgia, serif" }}
+                  className="mt-4 text-base italic leading-7 text-[#4a3d33] sm:text-lg sm:leading-8"
+                >
                   {review.quote}
                 </blockquote>
               </div>
-              <div className="mt-6 flex items-center gap-3 border-t border-[#e2d9c5] pt-5">
+              <div className="mt-6 flex items-center gap-3 border-t border-[#e2d9c5] pt-4">
                 <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-semibold ${review.badgeBg} ${review.badgeText}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] text-xs font-semibold ${review.badgeBg} ${review.badgeText}`}
                 >
                   {review.initials}
                 </span>
                 <span>
-                  <strong className="block text-sm font-semibold text-[#2c1e19] sm:text-base">
+                  <strong className="block text-sm font-semibold text-[#2c1e19]">
                     {review.name}
                   </strong>
-                  <small className="text-xs text-[#71645b] sm:text-sm">{review.city}</small>
+                  <small className="text-xs text-[#71645b]">{review.city}</small>
                 </span>
               </div>
             </article>

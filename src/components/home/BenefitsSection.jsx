@@ -1,86 +1,142 @@
-import { Box, Search, ShieldCheck, Sparkles } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import ImageWithFallback from '../ImageWithFallback'
 import { CharkhaDivider, CharkhaMotif } from './CharkhaMotif'
 
 const steps = [
   {
     title: 'Choose your weave',
-    description: 'Filter by fabric, colour and price. Every product shows real photos, ratings and reviews.',
-    Icon: Search,
-    tag: 'Step 01',
+    description: 'Filter by fabric, colour and weave. Real imagery and verified craft specifications.',
+    tag: '01 · Curate',
+    image: '/images/process-curate-weave.jpg',
+    imageAlt:
+      'Handwoven ivory silk, maroon brocade, and rose linen saree swatches beside a wooden handloom shuttle and brass loupe',
+    imagePositionClass: 'object-center',
   },
   {
     title: 'Pay securely',
-    description: 'UPI, cards or net banking through Razorpay with instant order confirmation.',
-    Icon: ShieldCheck,
-    tag: 'Step 02',
+    description: 'Encrypted UPI, cards or net banking via Razorpay with instant confirmation.',
+    tag: '02 · Reserve',
+    image: '/images/process-reserve-pay.jpg',
+    imageAlt:
+      'Minimalist gold payment card beside a smartphone and an ivory gold-zari silk saree reserved with a brass lock and wax seal',
+    imagePositionClass: 'object-center',
   },
   {
     title: 'Delivered with tracking',
-    description: 'Track your parcel live from our loom studio straight to your doorstep.',
-    Icon: Box,
-    tag: 'Step 03',
+    description: 'Free Pan-India & global dispatch tracked live from our atelier to your home.',
+    tag: '03 · Receive',
+    image: '/images/process-receive-delivery.jpg',
+    imageAlt:
+      'Handcrafted cream cotton-paper saree gift box with antique gold cord, crimson wax seal, and brass dispatch tag',
+    imagePositionClass: 'object-center',
   },
 ]
 
 function BenefitsSection() {
   return (
-    <section className="relative overflow-hidden bg-[#fffaf0] px-4 py-14 sm:px-7 sm:py-22">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(184,138,62,0.10),transparent_40%),radial-gradient(circle_at_85%_80%,rgba(184,138,62,0.08),transparent_40%)]" />
-      <CharkhaMotif className="pointer-events-none absolute right-[-60px] top-1/2 h-[300px] w-[460px] -translate-y-1/2 text-[#b88a3e] opacity-[0.045]" />
+    <>
+      {/* Editorial Poetry & Process */}
+      <section className="relative overflow-hidden bg-[#fffdf9] px-4 py-14 sm:px-7 sm:py-20">
+        <CharkhaMotif className="pointer-events-none absolute right-[-60px] top-1/2 h-[300px] w-[460px] -translate-y-1/2 text-[#b88a3e] opacity-[0.045]" />
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mb-10 text-center sm:mb-14">
-          <CharkhaDivider className="mb-6" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mb-10 text-center sm:mb-14">
+            <CharkhaDivider className="mb-6" />
 
-          <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#85642e]">
-            <Sparkles size={13} strokeWidth={2} />
-            How it works
+            <h2
+              style={{ fontFamily: "'Cardo', 'Playfair Display', Georgia, serif" }}
+              className="mx-auto max-w-2xl text-3xl font-normal leading-snug tracking-tight text-[#2c1e19] sm:text-5xl"
+            >
+              Immerse yourself in the poetry of the loom
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#6b5f55] sm:text-base">
+              Many-hued yarns spun to the quiet cadence of the charkha — delivered effortlessly from
+              our looms to your wardrobe.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3 md:gap-6">
+            {steps.map(({ title, description, tag, image, imageAlt, imagePositionClass }) => (
+              <article
+                key={title}
+                className="group overflow-hidden rounded-[4px] border border-[#e6decb] bg-[#fffdf9] text-center transition duration-300 hover:border-[#c9ab70] hover:shadow-[0_14px_34px_-18px_rgba(44,30,25,0.2)]"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#efe8d8]">
+                  <ImageWithFallback
+                    src={image}
+                    alt={imageAlt}
+                    className={`h-full w-full object-cover ${imagePositionClass} transition duration-700 group-hover:scale-105`}
+                  />
+                </div>
+
+                <div className="p-6 sm:p-7">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-[#85642e]">
+                    {tag}
+                  </span>
+
+                  <h3
+                    style={{ fontFamily: "'Cardo', 'Playfair Display', Georgia, serif" }}
+                    className="mt-2 text-2xl font-normal tracking-tight text-[#2c1e19]"
+                  >
+                    {title}
+                  </h3>
+                  <p className="mx-auto mt-2.5 max-w-xs text-sm leading-6 text-[#6b5f55]">
+                    {description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Couture Atelier Concierge Card (Tilfi PDF Page 8 style) */}
+      <section className="relative overflow-hidden bg-[#241b16] px-4 py-14 sm:px-7 sm:py-20">
+        <img
+          src="/images/hero-banarasi-duo.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_22%] opacity-40"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/50"
+        />
+
+        <div className="relative mx-auto max-w-xl rounded-[4px] border border-[#e6decb]/80 bg-[#fffdf9]/92 px-6 py-10 text-center shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur-md sm:px-12 sm:py-12">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#85642e]">
+            Personal Atelier Service
           </p>
           <h2
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            className="text-3xl font-semibold tracking-tight text-[#2c1e19] sm:text-5xl"
+            style={{ fontFamily: "'Cardo', 'Playfair Display', Georgia, serif" }}
+            className="mt-2 text-2xl font-normal uppercase tracking-[0.12em] text-[#2c1e19] sm:text-3xl"
           >
-            Simple, from loom to
-            <br className="sm:hidden" /> doorstep
+            Curated by Dori Taaga
           </h2>
-        </div>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#5c5147]">
+            Discover authentic handwoven silk, Banarasi &amp; linen drapes crafted in India with
+            custom Fall &amp; Pico and complimentary Pan-India dispatch.
+          </p>
 
-        <div className="relative grid gap-6 md:grid-cols-3 md:gap-6">
-          <div className="pointer-events-none absolute left-[16%] right-[16%] top-[4.5rem] hidden h-px bg-gradient-to-r from-transparent via-[#b88a3e]/50 to-transparent md:block" />
-
-          {steps.map(({ title, description, Icon, tag }) => (
-            <article
-              key={title}
-              className="group relative rounded-[28px] border border-[#e2d7c0] bg-gradient-to-b from-[#fffdf7] to-[#faf4e4] px-7 pb-8 pt-9 text-center shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_16px_38px_-24px_rgba(44,30,25,0.22)] transition duration-500 hover:-translate-y-1 hover:border-[#b88a3e]/70 hover:shadow-[0_24px_54px_-26px_rgba(44,30,25,0.3)] sm:px-8 sm:pb-9"
+          <div className="mt-6 flex flex-col gap-3">
+            <Link
+              to="/shop"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-[2px] bg-[#cfb073] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#1f1712] transition hover:bg-[#bfa062]"
             >
-              <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#f1e5ce]/65 transition duration-500 group-hover:scale-125" />
-              </div>
-
-              <div className="relative">
-                <span className="mx-auto flex h-[68px] w-[68px] items-center justify-center rounded-2xl bg-gradient-to-br from-[#f6ebd2] to-[#ead9b1] text-[#85642e] shadow-inner ring-1 ring-[#dcc596] transition duration-500 group-hover:rotate-[-4deg] group-hover:scale-105">
-                  <Icon size={28} strokeWidth={1.7} />
-                </span>
-
-                <span className="mt-5 inline-block rounded-full border border-[#dcc596] bg-[#fbf5e6] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#85642e]">
-                  {tag}
-                </span>
-
-                <h3
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  className="mt-3.5 text-2xl font-semibold tracking-tight text-[#2c1e19]"
-                >
-                  {title}
-                </h3>
-                <p className="mx-auto mt-2.5 max-w-sm text-sm leading-7 text-[#6b5f55] sm:text-base sm:leading-7">
-                  {description}
-                </p>
-              </div>
-            </article>
-          ))}
+              Explore Saree Collections
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-[2px] border border-[#cfb073] bg-transparent px-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#2c1e19] transition hover:bg-[#cfb073]/20"
+            >
+              Personal Styling · Contact Atelier
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
 

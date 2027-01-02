@@ -13,7 +13,7 @@ function SectionSkeleton({ heightClass }) {
         <div className="h-8 w-48 animate-pulse rounded-lg bg-[#ece4d2]" />
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[0, 1, 2, 3].map((idx) => (
-            <div key={idx} className="aspect-[3/4] animate-pulse rounded-2xl bg-[#efe8d8]" />
+            <div key={idx} className="aspect-[3/4] animate-pulse rounded-[4px] bg-[#efe8d8]" />
           ))}
         </div>
       </div>
@@ -29,7 +29,7 @@ function HomePage({ addToCart, toggleWishlist, wishlist, products, categories, c
     <>
       <HeroSection />
       {categories.length > 0 ? (
-        <CategorySection categories={categories} />
+        <CategorySection categories={categories} products={products} />
       ) : (
         catalogLoading && <SectionSkeleton heightClass="min-h-[380px] sm:min-h-[460px]" />
       )}
@@ -43,6 +43,7 @@ function HomePage({ addToCart, toggleWishlist, wishlist, products, categories, c
       ) : (
         catalogLoading && <SectionSkeleton heightClass="min-h-[540px] sm:min-h-[600px]" />
       )}
+      <StorySection />
       {featuredProducts.length > 0 ? (
         <NewArrivalsSection
           featuredProducts={featuredProducts}
@@ -54,7 +55,6 @@ function HomePage({ addToCart, toggleWishlist, wishlist, products, categories, c
         catalogLoading && <SectionSkeleton heightClass="min-h-[540px] sm:min-h-[600px]" />
       )}
       <BenefitsSection />
-      <StorySection />
       <TestimonialsSection />
     </>
   )
