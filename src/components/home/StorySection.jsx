@@ -16,7 +16,7 @@ function StorySection() {
         <div className="text-center lg:col-span-6 lg:text-left">
           <span className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#dfd2b6] bg-[#fffdf7]/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#81622f] shadow-2xs lg:justify-start">
             <span className="h-2 w-2 rotate-45 bg-[#b88a3e]" />
-            Our heritage
+            Doritaaga By Kirti · Since 2015
           </span>
 
           <h2
@@ -36,9 +36,9 @@ function StorySection() {
           <span className="mx-auto mt-6 block h-0.5 w-16 bg-gradient-to-r from-[#b88a3e] to-transparent lg:mx-0" />
 
           <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#675b51] sm:text-lg sm:leading-8 lg:mx-0">
-            Discover the elegance of Indian handwoven sarees, crafted with timeless artistry and
-            intricate designs. Each saree is a story of tradition — woven by skilled artisans who
-            carry forward generations of heritage.
+            Born in 2015 from a passion for Indian textiles and shaped by a defence background,
+            Doritaaga celebrates handloom heritage while empowering women weavers and artisans across
+            India.
           </p>
 
           <div className="mx-auto mt-8 grid max-w-lg grid-cols-3 gap-3 sm:mt-9 sm:gap-4 lg:mx-0">
@@ -64,13 +64,21 @@ function StorySection() {
             ))}
           </div>
 
-          <Link
-            to="/shop"
-            className="group mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#2c1e19] px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#fffdf7] shadow-sm transition hover:bg-[#49352c] hover:shadow-md sm:mt-9"
-          >
-            The Collection
-            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-9 lg:justify-start">
+            <Link
+              to="/shop"
+              className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[#2c1e19] px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#fffdf7] shadow-sm transition hover:bg-[#49352c] hover:shadow-md"
+            >
+              The Collection
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link
+              to="/our-story"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#b88a3e] bg-[#fffdf7] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#85642e] transition hover:bg-[#b88a3e] hover:text-white"
+            >
+              Read Our Story
+            </Link>
+          </div>
         </div>
 
         {/* Right column: Saree showcase collage */}

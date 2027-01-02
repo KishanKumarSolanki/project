@@ -130,7 +130,7 @@ function ShopPageContent({
               <span className="h-2.5 w-2.5 rotate-45 bg-[#b88a3e]" aria-hidden="true" />
               Doritaaga
             </span>
-            <h1 className="text-[42px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#2c1e19] sm:text-6xl">
+            <h1 className="font-serif text-[34px] font-semibold leading-[1.1] tracking-tight text-[#2c1e19] sm:text-5xl lg:text-[54px]">
               {isAll ? (
                 <>
                   All <span className="text-[#b98791]">Collections</span>
@@ -139,7 +139,7 @@ function ShopPageContent({
                 headingCategory
               )}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-[#71645b] sm:mt-6 sm:text-2xl sm:leading-10">
+            <p className="mt-3.5 max-w-2xl text-sm leading-6 text-[#6b5f55] sm:mt-4 sm:text-lg sm:leading-8">
               Handpicked weaves, curated by fabric and craft. Find the one that feels like you.
             </p>
           </div>
@@ -169,7 +169,7 @@ function ShopPageContent({
                       if (dragStateRef.current.moved) return
                       setSelectedCategory(tab.category)
                     }}
-                    className={`shrink-0 snap-start rounded-full border px-5 py-2.5 text-sm transition-colors sm:px-6 sm:py-3 sm:text-base ${
+                    className={`shrink-0 snap-start rounded-full border px-4 py-2 text-xs font-medium transition-colors sm:px-5 sm:py-2.5 sm:text-sm ${
                       isActive
                         ? 'border-[#b88a3e] bg-[#b88a3e] font-semibold text-[#2c1e19] shadow-sm'
                         : 'border-[#ded5c3] bg-[#fffdf7] text-[#493b32] hover:border-[#b88a3e] hover:text-[#85642e]'
@@ -220,7 +220,7 @@ function ShopPageContent({
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#81622f]">
                 Explore the weave
               </span>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#2c1e19] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-[26px] font-semibold tracking-tight text-[#2c1e19] sm:text-4xl">
                 {isAll ? 'All sarees' : activeTab}
               </h2>
               <p className="mt-2 text-sm text-[#71645b]">

@@ -35,11 +35,11 @@ export const ui = {
   card: 'rounded-2xl border border-[#e2d9c5] bg-[#fffdf7] shadow-[0_1px_2px_rgba(44,30,25,0.04)]',
   cardPad: 'p-5 sm:p-7',
   eyebrow: 'text-[11px] font-bold uppercase tracking-[0.2em] text-[#81622f]',
-  h1: 'text-3xl font-semibold leading-tight tracking-tight text-[#2c1e19] sm:text-4xl lg:text-5xl',
-  h2: 'text-2xl font-semibold leading-tight tracking-tight text-[#2c1e19] sm:text-3xl',
-  h3: 'text-lg font-semibold text-[#2c1e19]',
-  body: 'text-sm leading-6 text-[#71645b]',
-  muted: 'text-xs text-[#817970]',
+  h1: 'font-serif text-[28px] font-semibold leading-[1.15] tracking-tight text-[#2c1e19] sm:text-4xl lg:text-[42px]',
+  h2: 'font-serif text-2xl font-semibold leading-tight tracking-tight text-[#2c1e19] sm:text-[30px]',
+  h3: 'font-serif text-lg font-semibold leading-snug tracking-tight text-[#2c1e19] sm:text-xl',
+  body: 'text-sm leading-6 text-[#6b5f55] sm:text-[15px] sm:leading-7',
+  muted: 'text-xs text-[#7a7066]',
   btnPrimary:
     'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#2c1e19] px-5 text-sm font-semibold text-white transition hover:bg-[#49352c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b88a3e] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60',
   btnSecondary:

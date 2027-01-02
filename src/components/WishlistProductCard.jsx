@@ -17,7 +17,7 @@ function WishlistProductCard({ product, toggleWishlist, isWishlisted = true }) {
               maxWidth={700}
               className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
-            <span className="absolute left-2.5 top-2.5 rounded-full bg-[#2c1e19] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide text-white">
+            <span className="absolute left-2.5 top-2.5 rounded-full bg-[#2c1e19] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
               {product.badge || 'Handwoven'}
             </span>
             {product.discount > 0 && (
@@ -37,17 +37,17 @@ function WishlistProductCard({ product, toggleWishlist, isWishlisted = true }) {
         </button>
       </div>
       <Link to={`/product/${product.id}`} className="block">
-        <div className="px-3 pb-3 pt-2.5">
-          <div className="mb-1 flex items-center justify-between gap-2 text-[9px] uppercase tracking-[0.1em] text-[#b98791]">
+        <div className="px-3 pb-3.5 pt-2.5 sm:px-3.5">
+          <div className="mb-1 flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.12em] text-[#b98791] sm:text-[11px]">
             <span className="truncate font-bold">{product.fabric || product.category}</span>
             <span className="shrink-0 text-[#71645b]">{product.category.replace(' Sarees', '')}</span>
           </div>
-          <h2 className="line-clamp-2 min-h-10 text-[13px] font-semibold leading-5 text-[#2c1e19] sm:text-sm">
+          <h2 className="font-sans line-clamp-2 min-h-[2.4rem] text-sm font-medium leading-[1.35] text-[#2c1e19] sm:text-[15px] sm:font-semibold">
             {product.name}
           </h2>
           <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <strong className="text-sm text-[#2c1e19] sm:text-base">{formatPrice(product.discountedPrice)}</strong>
-            {product.discount > 0 && <span className="text-[10px] text-[#817970] line-through sm:text-xs">{formatPrice(product.price)}</span>}
+            <strong className="text-[15px] font-bold text-[#2c1e19] sm:text-base">{formatPrice(product.discountedPrice)}</strong>
+            {product.discount > 0 && <span className="text-[11px] text-[#817970] line-through sm:text-xs">{formatPrice(product.price)}</span>}
           </div>
         </div>
       </Link>

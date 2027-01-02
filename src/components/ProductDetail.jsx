@@ -93,6 +93,9 @@ function getColourDisplayName(item) {
 }
 
 const COLOR_HEX_MAP = {
+  'orchid pink': '#d47cd4',
+  orchid: '#d47cd4',
+  'rose pink': '#dda0ae',
   pink: '#e89eb8',
   'light pink': '#f4c5d7',
   'baby pink': '#f4c2c2',
@@ -109,6 +112,7 @@ const COLOR_HEX_MAP = {
   ivory: '#f3ecda',
   cream: '#efe5c8',
   beige: '#dccbb1',
+  'powder blue': '#95c1d3',
   'light blue': '#9cc7e4',
   'sky blue': '#87c5eb',
   aqua: '#84ccc0',
@@ -132,16 +136,21 @@ const COLOR_HEX_MAP = {
   sage: '#8fa382',
   olive: '#687344',
   mehendi: '#6d7a36',
+  'peach orange': '#e88b55',
   orange: '#e07031',
   peach: '#f2a889',
   coral: '#e86f5c',
   gold: '#cfa349',
   golden: '#cfa349',
   silver: '#c9ced4',
+  'metallic grey': '#7d7873',
   grey: '#8c8e94',
   gray: '#8c8e94',
   charcoal: '#3b3d42',
   black: '#231f20',
+  'copper brown': '#b07b56',
+  copper: '#b07b56',
+  bronze: '#a8764c',
   brown: '#6b4735',
   onion: '#b87b88',
 }
@@ -208,7 +217,7 @@ function AccordionSection({ title, subtitle, defaultOpen = false, children }) {
         className={`flex w-full items-center justify-between gap-4 py-4 text-left ${ui.focus}`}
       >
         <div>
-          <h2 className="text-base font-semibold text-[#2c1e19] sm:text-lg">{title}</h2>
+          <h2 className="font-sans text-base font-semibold text-[#2c1e19] sm:text-lg">{title}</h2>
           {subtitle && <p className="mt-0.5 text-xs text-[#71645b]">{subtitle}</p>}
         </div>
         <ChevronDown
@@ -247,7 +256,7 @@ function SimilarProductCard({ product, toggleWishlist, isWishlisted }) {
         </Link>
 
         {(product.badge || Number(product.stock) < 1) && (
-          <span className="absolute left-2 top-2 rounded-md bg-[#2c1e19]/85 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+          <span className="absolute left-2 top-2 rounded-md bg-[#2c1e19]/85 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             {Number(product.stock) < 1 ? 'Preorder' : product.badge}
           </span>
         )}
@@ -275,7 +284,7 @@ function SimilarProductCard({ product, toggleWishlist, isWishlisted }) {
       </div>
 
       <Link to={`/product/${product.id}`} className="mt-2 block px-0.5">
-        <p className="truncate text-xs font-medium text-[#2c1e19] sm:text-sm">{product.name}</p>
+        <p className="font-sans truncate text-[13px] font-medium text-[#2c1e19] sm:text-sm sm:font-semibold">{product.name}</p>
         <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 text-xs">
           {discountPct > 0 && (
             <span className="font-bold text-[#247b5c]">{discountPct}% OFF</span>
@@ -614,7 +623,7 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#85642e]">
                 Dori Taaga {product.category && product.category !== 'Uncategorized' ? `· ${product.category}` : ''}
               </p>
-              <h1 className="mt-1 font-serif text-2xl font-semibold leading-snug text-[#2c1e19] sm:text-3xl">
+              <h1 className="mt-1 font-sans text-xl font-semibold leading-snug tracking-tight text-[#2c1e19] sm:text-[26px]">
                 {product.name}
               </h1>
               {product.description && (
@@ -919,7 +928,7 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
                     ))}
                   </dl>
                 ) : (
-                  <p className="text-sm text-[#71645b]">Specifications will be updated soon.</p>
+                  <p className="text-sm text-[#71645b]">Product details will be updated soon.</p>
                 )}
 
                 {product.blouseStitchingAvailable && (
@@ -1033,7 +1042,7 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <span className={ui.eyebrow}>Different colours</span>
-                <h2 className="mt-1 font-serif text-xl font-semibold tracking-tight text-[#2c1e19] sm:text-2xl">
+                <h2 className="mt-1 font-sans text-lg font-semibold tracking-tight text-[#2c1e19] sm:text-xl">
                   {product.category && product.category !== 'Uncategorized'
                     ? `${product.category} in other colours`
                     : 'More in this weave'}
@@ -1067,7 +1076,7 @@ function ProductDetail({ addToCart, toggleWishlist, wishlist, products, product 
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <span className={ui.eyebrow}>Discover more weaves</span>
-                <h2 className="mt-1 font-serif text-xl font-semibold tracking-tight text-[#2c1e19] sm:text-2xl">
+                <h2 className="mt-1 font-sans text-lg font-semibold tracking-tight text-[#2c1e19] sm:text-xl">
                   Explore other sarees
                 </h2>
               </div>

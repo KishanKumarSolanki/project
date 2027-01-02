@@ -49,10 +49,7 @@ function ProductCard({ product, addToCart, toggleWishlist, isWishlisted, classNa
         </div>
 
         <Link to={`/product/${product.id}`} className="mt-1.5 block">
-          <h3
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            className="line-clamp-1 text-lg font-semibold tracking-tight text-[#2c1e19] transition group-hover:text-[#85642e]"
-          >
+          <h3 className="font-sans line-clamp-1 text-base font-semibold tracking-tight text-[#2c1e19] transition group-hover:text-[#85642e] sm:text-[17px]">
             {product.name}
           </h3>
         </Link>
